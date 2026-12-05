@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SNOOZEBREW — Pixel Marketing RPG</title>
+  <meta name="description" content="Learn marketing the fun way in SnoozeBrew, a cozy 16-bit pixel-art startup RPG!" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23251c45'/%3E%3Crect x='3' y='4' width='8' height='9' fill='%23cbd5e1'/%3E%3Crect x='11' y='6' width='2' height='5' fill='%2394a3b8'/%3E%3Crect x='5' y='7' width='4' height='3' fill='%23facc15'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #171126;
+      --card: #22183a;
+      --foreground: #f8fafc;
+      --muted-foreground: #c4b5fd;
+      --border: #4c3a75;
+      --secondary: #2f2250;
+      --primary: #7aa7f7;
+      --primary-foreground: #0f172a;
+    }
+    .pixel-font {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    canvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .pill-btn {
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.08s ease, filter 0.12s ease;
+    }
+    .pill-btn:hover:not(:disabled) {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+    .pill-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+    }
+    .retro-card {
+      background: rgba(29, 20, 48, 0.92);
+      border: 2px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float {
+      animation: floatSlow 2s ease-in-out infinite;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen pixel-font">
+  <div id="app" class="max-w-5xl mx-auto px-3 py-4 sm:px-5 sm:py-5"></div>
+
+  <script>
+    // =========================================================
+    // COZY 8-BIT RETRO RPG SOUND ENGINE
+    // =========================================================
+    let audioCtx = null;
+    let soundOn = true;
+
+    function getAudio() {
+      if (!soundOn) return null;
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function tone(freq, dur, type = 'square', vol = 0.045, endFreq = null) {
+      const ctx = getAudio();
+      if (!ctx) return;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, ctx.currentTime);
+      if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, ctx.currentTime + dur);
+      g.gain.setValueAtTime(vol, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start();
+      o.stop(ctx.currentTime + dur);
+    }
+
+    const SFX = {
+      click: () => tone(540, 0.06, 'square', 0.04, 720),
+      pop: () => tone(420, 0.08, 'triangle', 0.05, 660),
+      win: () => {
+        [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.13, 'square', 0.045), i * 75));
+      },
+      coin: () => {
+        tone(784, 0.07, 'square', 0.04);
+        setTimeout(() => tone(1046, 0.14, 'square', 0.04), 65);
+      },
+      oops: () => {
+        tone(240, 0.16, 'sawtooth', 0.045, 160);
+        setTimeout(() => tone(160, 0.22, 'sawtooth', 0.045, 95), 140);
+      }
+    };
+
+    // =========================================================
+    // MARKETING TASKS (POP DIRECTLY OVER THE MANAGER'S HEAD!)
+    // =========================================================
+    const TASKS = [
+      {
+        day: 1,
+        shortBubble: 'Task 1: Who is our crowd?',
+        icon: '🎯',
+        pillar: 'Audience & Focus',
+        proTerm: 'Target Market & Positioning',
+        prompt: 'SnoozeBrew just opened! You have 1,000 Gold Coins and a fresh pot of signature spiced cold brew. People are strolling past outside — who should your first campaign speak to?',
+        choices: [
+          {
+            id: 'everyone',
+            tag: 'A',
+            label: 'Shout to literally everyone in the kingdom',
+            cost: 280,
+            desc: 'Hang giant generic flyers everywhere: "WE SELL DRINKS! COME BUY!"',
+            delta: { coins: -280, customers: 55, hearts: -1, gems: 0, revPerCust: 2.3 },
+            grade: 'bad',
+            reactionTitle: 'Lots of glances, almost nobody stepped inside.',
+            reactionText: 'Random passersby walked right past because "we sell drinks" felt boring and meant for nobody in particular.',
+            crowdQuotes: ['"Drinks? Like water?"', '"Generic flyer tbh..."', '"Keep walking."'],
+            secret: 'When you try to talk to everyone, nobody feels like you\'re talking to THEM. Pick one specific group first!'
+          },
+          {
+            id: 'niche',
+            tag: 'B',
+            label: 'Focus on night-owl gamers, coders & students',
+            cost: 120,
+            desc: 'Put cozy flyers right near the library, guild hall & late-night hangout spots.',
+            delta: { coins: -120, customers: 155, hearts: 1, gems: 1, revPerCust: 2.7 },
+            grade: 'good',
+            reactionTitle: 'Bullseye! They rushed straight through the door!',
+            reactionText: 'Night-owls felt like SnoozeBrew was built specifically for them — and immediately told their friends!',
+            crowdQuotes: ['"FINALLY a spot for us!"', '"Dragging my whole squad!"', '"Best vibe in town ☕"'],
+            secret: 'Great marketing starts small and sharp. Win 100 people who LOVE you before chasing 100,000 who barely care.'
+          },
+          {
+            id: 'rival',
+            tag: 'C',
+            label: 'Fight the Mega Royal Coffee Chain head-on',
+            cost: 240,
+            desc: 'Spend big putting signs directly across from the richest chain in the city.',
+            delta: { coins: -240, customers: 85, hearts: 0, gems: 1, revPerCust: 2.4 },
+            grade: 'mid',
+            reactionTitle: 'Tough fight against a giant wallet.',
+            reactionText: 'You snagged a few curious sippers, but the giant chain immediately outspent your signage.',
+            crowdQuotes: ['"Ooh new competitor?"', '"The big chain had a 2-for-1."', '"Interesting..."'],
+            secret: 'Don\'t fight giants on their favorite turf. Win by being cozy, specific, and unforgettable!'
+          }
+        ]
+      },
+      {
+        day: 2,
+        shortBubble: 'Task 2: Paint the front sign!',
+        icon: '🪧',
+        pillar: 'The Hook',
+        proTerm: 'Value Proposition & Copywriting',
+        prompt: 'People are slowing down in front of SnoozeBrew! You have 2 seconds to make them smile and step inside. What headline do you hang on the glowing shop sign?',
+        choices: [
+          {
+            id: 'specs',
+            tag: 'A',
+            label: '"Double-Filtered 18hr Arabica Extract, pH 5.1"',
+            cost: 60,
+            desc: 'List all the fancy technical brewing specs so you sound super smart.',
+            delta: { coins: -60, customers: 65, hearts: 0, gems: 0, revPerCust: 2.5 },
+            grade: 'mid',
+            reactionTitle: 'Folks squinted and kept strolling.',
+            reactionText: 'One coffee nerd nodded, while everyone else wondered what it actually tastes or feels like.',
+            crowdQuotes: ['"pH what now?"', '"Sounds like homework."', '"Okay... cool?"'],
+            secret: 'Features tell what it IS. Benefits tell what it DOES for the customer. People almost always buy the benefit first!'
+          },
+          {
+            id: 'benefit',
+            tag: 'B',
+            label: '"Zero-Crash Energy That Feels Like a Cozy Hug"',
+            cost: 60,
+            desc: 'Sell the exact feeling and transformation they want right now.',
+            delta: { coins: -60, customers: 185, hearts: 1, gems: 1, revPerCust: 2.8 },
+            grade: 'good',
+            reactionTitle: 'Instant line out the door!',
+            reactionText: 'Tired passersby immediately pictured themselves feeling cozy and energized. Sign upgraded!',
+            crowdQuotes: ['"I NEED that energy!"', '"Cozy hug in a mug?! YES"', '"Shut up and take my gold!"'],
+            secret: 'People don\'t buy a mug of liquid — they buy the better, happier version of their afternoon. Sell the feeling!'
+          },
+          {
+            id: 'funny',
+            tag: 'C',
+            label: '"Legally Distinct From Hugging a Lightning Bolt ⚡"',
+            cost: 60,
+            desc: 'Go playful and weird so everyone laughs and takes a photo of your sign.',
+            delta: { coins: -60, customers: 165, hearts: 0, gems: 2, revPerCust: 2.7 },
+            grade: 'good',
+            reactionTitle: 'Everyone is taking selfies with your sign!',
+            reactionText: 'Your hilarious sign became a local meme! People walked over just to see what this quirky shop is about.',
+            crowdQuotes: ['"LMAO look at that sign 😂"', '"Sending this to group chat!"', '"Gotta try one now!"'],
+            secret: 'Boring is invisible! Humor and personality win free attention — just make sure people still know what you sell.'
+          }
+        ]
+      },
+      {
+        day: 3,
+        shortBubble: 'Task 3: Spread the buzz!',
+        icon: '🎸',
+        pillar: 'Channels & Word of Mouth',
+        proTerm: 'Distribution & Earned Media',
+        prompt: 'SnoozeBrew is warming up! Now the Manager asks: how should we get the whole town talking about us this week?',
+        choices: [
+          {
+            id: 'bards',
+            tag: 'A',
+            label: 'Invite 15 cozy local creators & bards for free tastings',
+            cost: 140,
+            desc: 'No script — just treat small beloved town creators to your best brews.',
+            delta: { coins: -140, customers: 220, hearts: 1, gems: 1, revPerCust: 2.9 },
+            grade: 'good',
+            reactionTitle: 'Authentic raves everywhere!',
+            reactionText: 'Local creators genuinely loved the vibe and told their followers. Because fans trust them, crowds poured in!',
+            crowdQuotes: ['"My fav bard recommended this!"', '"Came straight from the stream!"', '"Zero cap, it\'s fire 🔥"'],
+            secret: 'Small, trusted creators often crush mega-celebrities because their audience listens like friends, not ad-skippers.'
+          },
+          {
+            id: 'celebrity',
+            tag: 'B',
+            label: 'Pay one mega-famous Royal Knight for a 5-sec shoutout',
+            cost: 480,
+            desc: 'Spend almost half your gold for one flashy cameo at the castle tower.',
+            delta: { coins: -480, customers: 130, hearts: -1, gems: 1, revPerCust: 2.6 },
+            grade: 'mid',
+            reactionTitle: 'Big cheers... very few buyers.',
+            reactionText: 'Everyone clapped for the Knight, noticed it was a paid plug, and went right back to their day. Ouch, pricey!',
+            crowdQuotes: ['"Ooh a celebrity!"', '"Wait what were they selling?"', '"Felt kinda scripted."'],
+            secret: 'Huge view counts feel exciting ("vanity metrics"), but real marketing cares about trust and how much each customer costs.'
+          },
+          {
+            id: 'stunt',
+            tag: 'C',
+            label: 'Host a Midnight Glow-Cup Street Party + Fireworks!',
+            cost: 130,
+            desc: 'Set up glowing cups, pixel lantern tables & fireworks right outside SnoozeBrew.',
+            delta: { coins: -130, customers: 205, hearts: 1, gems: 2, revPerCust: 2.8 },
+            grade: 'good',
+            reactionTitle: 'THE WHOLE SKY LIT UP! Instant viral event!',
+            reactionText: 'People from three streets over followed the fireworks and music right to SnoozeBrew!',
+            crowdQuotes: ['"BEST NIGHT EVER 🎆"', '"Look at those lanterns!"', '"This place is legendary!"'],
+            secret: 'Create an experience remarkable enough that people WANT to film and share it. Earned buzz beats paid ads!'
+          }
+        ]
+      },
+      {
+        day: 4,
+        shortBubble: 'Task 4: Set the menu prices!',
+        icon: '💎',
+        pillar: 'Pricing Psychology',
+        proTerm: 'Price Anchoring & Perceived Value',
+        prompt: 'Crowds are lining up at the counter! Time to finalize the chalkboard menu prices. Remember: price changes both profit AND how good people assume the brew is.',
+        choices: [
+          {
+            id: 'cheap',
+            tag: 'A',
+            label: 'Dirt Cheap — 1 Coin per mug!',
+            cost: 20,
+            desc: 'Be the cheapest drink in town so nobody can refuse! (Tiny profit margin.)',
+            delta: { coins: -20, customers: 155, hearts: -1, gems: 0, revPerCust: 1.2 },
+            grade: 'bad',
+            reactionTitle: 'Wait... cheap actually made people suspicious!',
+            reactionText: 'Several folks wondered "Only 1 coin? Is it watered down?" And you barely earned enough profit to grow.',
+            crowdQuotes: ['"1 coin? Kinda sketchy..."', '"Probably leftover beans."', '"Cheap, I guess."'],
+            secret: 'Price signals quality! Being the cheapest often lowers trust and starves your business of cash to make things better.'
+          },
+          {
+            id: 'tiers',
+            tag: 'B',
+            label: '3-Tier Menu: Cozy (3) · ★ House Crown (5) · Party Jug (9)',
+            cost: 40,
+            desc: 'Put a star badge on the middle "House Crown" combo with a warm pastry.',
+            delta: { coins: -40, customers: 225, hearts: 1, gems: 1, revPerCust: 3.9 },
+            grade: 'good',
+            reactionTitle: '70% of customers ordered the ★ House Crown!',
+            reactionText: 'Compared to the 9-coin Party Jug, the 5-coin House Crown felt like an amazing deal. Gold coins flooded in!',
+            crowdQuotes: ['"Oooh the Crown Combo!"', '"Such a good deal ⭐"', '"One House Crown please!"'],
+            secret: 'Humans judge prices by comparison ("anchoring"). Offer 3 clear options and most buyers happily pick the profitable middle!'
+          },
+          {
+            id: 'drop',
+            tag: 'C',
+            label: 'Limited Moonbeam Brew (6 Coins — Only 200 Mugs Tonight)',
+            cost: 50,
+            desc: 'Create a glowing collector mug edition with a live counter.',
+            delta: { coins: -50, customers: 195, hearts: 0, gems: 2, revPerCust: 4.3 },
+            grade: 'good',
+            reactionTitle: 'SOLD OUT before midnight! Pure FOMO!',
+            reactionText: 'People who usually say "I\'ll come tomorrow" sprinted over tonight so they wouldn\'t miss the rare brew!',
+            crowdQuotes: ['"Got mug #188!! 🌙"', '"Wait only 12 left?!"', '"Need that collector cup!"'],
+            secret: 'Honest scarcity turns "maybe later" (which usually means never) into "I\'m grabbing it right now!"'
+          }
+        ]
+      },
+      {
+        day: 5,
+        shortBubble: 'Task 5: Uh oh — Angry Skull Review!',
+        icon: '💀',
+        pillar: 'Trust & Proof',
+        proTerm: 'Social Proof, Transparency & Risk Reversal',
+        prompt: 'Plot twist! A floating Skeptic Skull is yelling outside: "The line took 10 minutes AND this is probably overrated!" Everyone is watching how the Manager handles it.',
+        choices: [
+          {
+            id: 'hide',
+            tag: 'A',
+            label: 'Shoo them away & erase every negative comment',
+            cost: 0,
+            desc: 'Pretend nothing went wrong and silence the criticism.',
+            delta: { coins: 0, customers: 35, hearts: -2, gems: -1, revPerCust: 2.8 },
+            grade: 'bad',
+            reactionTitle: 'Oof — the whole crowd noticed!',
+            reactionText: 'Trying to silence one grumpy reviewer made everyone suspicious. Trust took a big hit!',
+            crowdQuotes: ['"Yikes, why hide reviews?"', '"Red flag 🚩"', '"Lost my trust..."'],
+            secret: 'Hiding mistakes destroys trust way faster than the mistake itself. People forgive hiccups — they never forgive feeling tricked.'
+          },
+          {
+            id: 'delight',
+            tag: 'B',
+            label: 'Own it with humor + hand out free mini-cookies in line!',
+            cost: 80,
+            desc: 'Laugh with the skeptic, thank them for honest feedback, and surprise waiting folks with warm cookies.',
+            delta: { coins: -80, customers: 235, hearts: 2, gems: 1, revPerCust: 3.2 },
+            grade: 'good',
+            reactionTitle: 'Even the Skeptic Skull smiled and bought a mug!',
+            reactionText: 'People raved about how kind and real SnoozeBrew was. The free mini-cookies made the line feel like a party!',
+            crowdQuotes: ['"FREE COOKIES?! I love them!"', '"Class act manager 💛"', '"Best service ever!"'],
+            secret: 'Transparency + unexpected delight turns critics into your loudest fans. Respect builds unbreakable brand love.'
+          },
+          {
+            id: 'proof',
+            tag: 'C',
+            label: 'Put up a Real Customer Wall + "Love It or Free" Promise',
+            cost: 65,
+            desc: 'Showcase 50 real townie notes on the window and guarantee every sip 100%.',
+            delta: { coins: -65, customers: 250, hearts: 2, gems: 1, revPerCust: 3.2 },
+            grade: 'good',
+            reactionTitle: 'Doubt vanished! Fence-sitters poured in!',
+            reactionText: 'Reading honest notes from neighbors — with zero risk of wasting coins — made trying SnoozeBrew a no-brainer!',
+            crowdQuotes: ['"Love it or free? I\'m in!"', '"My neighbor gave it 5⭐!"', '"Zero risk, let\'s go!"'],
+            secret: 'People trust OTHER customers ("social proof") way more than brands bragging, and guarantees erase the fear of trying.'
+          }
+        ]
+      },
+      {
+        day: 6,
+        shortBubble: 'Task 6: Final Festival Push!',
+        icon: '👑',
+        pillar: 'Compounding Growth',
+        proTerm: 'Referrals, Retention & Loyalty Loops',
+        prompt: 'Final evening of Launch Week! SnoozeBrew is glowing under the golden moon. Pick one last growth move to blast past 1,000 happy customers!',
+        choices: [
+          {
+            id: 'referral',
+            tag: 'A',
+            label: 'Launch "Bring a Friend: Both Get a Free Upgrade!"',
+            cost: 75,
+            desc: 'Turn your happy regulars into your best growth team with a double-win reward.',
+            delta: { coins: -75, customers: 300, hearts: 1, gems: 1, revPerCust: 3.1 },
+            grade: 'good',
+            reactionTitle: 'UNSTOPPABLE! Friends bringing whole squads!',
+            reactionText: 'Regulars brought 2–3 friends each! Super low cost, sky-high trust, and a packed cozy courtyard!',
+            crowdQuotes: ['"Brought my whole guild!"', '"Free upgrade for us both!"', '"We\'re regulars now 👑"'],
+            secret: 'Happy existing customers are the cheapest, strongest marketing engine on Earth. Make sharing easy and rewarding!'
+          },
+          {
+            id: 'comeback',
+            tag: 'B',
+            label: 'Send Friendly Golden-Owl Coupons to Past Window-Shoppers',
+            cost: 110,
+            desc: 'Remind everyone who stopped by earlier this week to come back for tonight\'s finale.',
+            delta: { coins: -110, customers: 265, hearts: 1, gems: 1, revPerCust: 3.4 },
+            grade: 'good',
+            reactionTitle: 'Goldmine! They just needed one friendly nudge!',
+            reactionText: 'Hundreds of folks who meant to come back earlier grabbed their mugs tonight!',
+            crowdQuotes: ['"Oh right, I wanted to go!"', '"Thanks for the reminder 🦉"', '"So glad I came back!"'],
+            secret: 'Most people need 5–7 gentle reminders before buying. Following up with warm fans beats chasing total strangers!'
+          },
+          {
+            id: 'blimp',
+            tag: 'C',
+            label: 'Fly a Giant Glowing Crown Balloon Over the Castle!',
+            cost: 420,
+            desc: 'Pure chaotic spectacle — float a massive pixel Brew Mug across the twilight sky!',
+            delta: { coins: -420, customers: 195, hearts: 0, gems: 2, revPerCust: 3.0 },
+            grade: 'mid',
+            reactionTitle: 'LEGENDARY SKY MOMENT! (Wallet is sweating!)',
+            reactionText: 'The entire kingdom looked up and cheered! Not the cheapest tactic, but nobody will EVER forget SnoozeBrew!',
+            crowdQuotes: ['"LOOK IN THE SKY 🎈"', '"Iconic!! SnoozeBrew forever!"', '"That must\'ve cost a fortune 😂"'],
+            secret: 'Big flashy brand stunts build unforgettable fame — they shine brightest when your budget is healthy and people already love you!'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // GAME STATE & LIVE PIXEL WORLD
+    // =========================================================
+    const W = 820;
+    const H = 430;
+
+    let state = {
+      mode: 'title', // 'title' | 'play' | 'summary'
+      showMenuOverlay: false,
+      taskIndex: 0,
+      taskOpen: false, // false = bubble pulsing over Manager's head; true = choice tray open!
+      resultData: null, // after picking an answer, shows live reaction + Marketing Secret
+      coins: 1000,
+      customers: 0,
+      hearts: 3, // 0..5 (Trust!)
+      gems: 2,   // 0..5 (Hype!)
+      totalRev: 0,
+      shopLevel: 0, // upgrades visually as tasks succeed!
+      signText: 'SNOOZEBREW',
+      hasFairyLights: false,
+      hasOutdoorTables: false,
+      hasFireworks: false,
+      hasBalloon: false,
+      skullMood: 'none', // 'none' | 'angry' | 'happy'
+      lessons: []
+    };
+
+    const scene = {
+      tick: 0,
+      raf: null,
+      manager: { x: 410, y: 342, dir: 1, walk: 0 },
+      keys: {},
+      people: [],
+      particles: [],
+      popups: [],
+      balloonX: -120,
+      stars: Array.from({ length: 28 }, (_, i) => ({
+        x: ((i * 97 + 41) % (W - 40)) + 20,
+        y: ((i * 53 + 23) % 210) + 18,
+        phase: i * 0.7,
+        size: i % 3 === 0 ? 4 : 2
+      })),
+      clouds: [
+        { x: 35, y: 58, w: 68, speed: 0.14 },
+        { x: 325, y: 82, w: 86, speed: 0.18 },
+        { x: 690, y: 42, w: 74, speed: 0.12 }
+      ]
+    };
+
+    const HAIR_COLORS = ['#facc15', '#92400e', '#f472b6', '#38bdf8', '#1e293b', '#fb923c'];
+    const TUNIC_COLORS = ['#60a5fa', '#34d399', '#f472b6', '#a78bfa', '#fbbf24', '#fb7185', '#2dd4bf'];
+
+    function spawnTownspeople(count) {
+      for (let i = 0; i < count; i++) {
+        if (scene.people.length >= 22) break;
+        const fromLeft = Math.random() < 0.5;
+        scene.people.push({
+          x: fromLeft ? 70 + Math.random() * 240 : 510 + Math.random() * 230,
+          y: 344 + (Math.random() - 0.5) * 14,
+          tx: 140 + Math.random() * 540,
+          speed: 0.65 + Math.random() * 0.65,
+          hair: HAIR_COLORS[Math.floor(Math.random() * HAIR_COLORS.length)],
+          tunic: TUNIC_COLORS[Math.floor(Math.random() * TUNIC_COLORS.length)],
+          bob: Math.random() * 6,
+          quote: null,
+          quoteTimer: 0,
+          holdingMug: state.customers > 100 && Math.random() < 0.6
+        });
+      }
+    }
+
+    function spawnParticles(x, y, color, count = 18, spd = 2.8) {
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const s = 0.7 + Math.random() * spd;
+        scene.particles.push({
+          x, y,
+          vx: Math.cos(a) * s,
+          vy: Math.sin(a) * s - 1.5,
+          size: 4 + (i % 3) * 2,
+          color,
+          life: 36 + Math.floor(Math.random() * 24)
+        });
+      }
+    }
+
+    function spawnPopup(x, y, text, color = '#fde047') {
+      scene.popups.push({ x, y, text, color, life: 78 });
+    }
+
+    function launchFirework() {
+      const fx = 160 + Math.random() * (W - 320);
+      const fy = 55 + Math.random() * 115;
+      const palette = ['#fde047', '#f472b6', '#60a5fa', '#4ade80', '#c084fc'];
+      spawnParticles(fx, fy, palette[Math.floor(Math.random() * palette.length)], 22, 3.3);
+      SFX.pop();
+    }
+
+    function clamp(v, lo, hi) {
+      return Math.max(lo, Math.min(hi, v));
+    }
+
+    // =========================================================
+    // GAME FLOW ACTIONS
+    // =========================================================
+    function startPlay() {
+      SFX.win();
+      state = {
+        mode: 'play',
+        showMenuOverlay: false,
+        taskIndex: 0,
+        taskOpen: false,
+        resultData: null,
+        coins: 1000,
+        customers: 0,
+        hearts: 3,
+        gems: 2,
+        totalRev: 0,
+        shopLevel: 0,
+        signText: 'SNOOZEBREW',
+        hasFairyLights: false,
+        hasOutdoorTables: false,
+        hasFireworks: false,
+        hasBalloon: false,
+        skullMood: 'none',
+        lessons: []
+      };
+      scene.manager = { x: 410, y: 342, dir: 1, walk: 0 };
+      scene.people = [];
+      scene.particles = [];
+      scene.popups = [];
+      scene.balloonX = -120;
+      spawnTownspeople(6);
+      renderUI();
+      // Gently pop the first task notification chime after a beat
+      setTimeout(() => {
+        if (state.mode === 'play' && state.taskIndex === 0) SFX.pop();
+      }, 350);
+    }
+
+    function openTaskBubble() {
+      if (state.mode !== 'play' || state.resultData || state.taskIndex >= TASKS.length) return;
+      SFX.click();
+      state.taskOpen = true;
+      renderUI();
+    }
+
+    function chooseAnswer(choiceId) {
+      const task = TASKS[state.taskIndex];
+      const choice = task.choices.find(c => c.id === choiceId);
+      if (!choice) return;
+
+      // Trust (hearts) & Hype (gems) slightly multiply your customer reach!
+      const boost = 0.8 + ((state.hearts + state.gems) / 10) * 0.45;
+      const earnedCust = Math.round(choice.delta.customers * boost);
+      const grossRev = Math.round(earnedCust * choice.delta.revPerCust);
+      const netProfit = Math.round(grossRev * 0.54);
+      const coinDelta = choice.delta.coins + netProfit;
+
+      state.coins += coinDelta;
+      state.customers += earnedCust;
+      state.hearts = clamp(state.hearts + choice.delta.hearts, 1, 5);
+      state.gems = clamp(state.gems + choice.delta.gems, 1, 5);
+      state.totalRev += grossRev;
+
+      // Visual world progression based on your answer!
+      if (choice.grade === 'good') {
+        state.shopLevel = Math.min(4, state.shopLevel + 1);
+        SFX.coin();
+        spawnParticles(scene.manager.x, scene.manager.y - 34, '#fde047', 24, 3.2);
+        spawnParticles(410, 260, '#4ade80', 18, 2.8);
+      } else if (choice.grade === 'bad') {
+        SFX.oops();
+        spawnParticles(scene.manager.x, scene.manager.y - 34, '#fb7185', 18, 2.5);
+      } else {
+        SFX.pop();
+        spawnParticles(scene.manager.x, scene.manager.y - 34, '#93c5fd', 16, 2.4);
+      }
+
+      spawnPopup(scene.manager.x, scene.manager.y - 52, `+${earnedCust} Fans!`, '#4ade80');
+      spawnPopup(410, 235, `${coinDelta >= 0 ? '+' : ''}${coinDelta} Gold`, coinDelta >= 0 ? '#fde047' : '#fb7185');
+
+      // Specific visible upgrades on SnoozeBrew!
+      if (task.day === 2) {
+        state.signText = choice.id === 'funny' ? 'LIGHTNING BREW!' : choice.id === 'benefit' ? 'COZY ENERGY' : 'ARABICA pH 5.1';
+        state.hasFairyLights = choice.grade === 'good';
+      }
+      if (task.day === 3) {
+        if (choice.id === 'stunt') {
+          state.hasFireworks = true;
+          launchFirework();
+          setTimeout(launchFirework, 300);
+        }
+        state.hasOutdoorTables = true;
+      }
+      if (task.day === 5) {
+        state.skullMood = choice.id === 'hide' ? 'angry' : 'happy';
+      }
+      if (task.day === 6 && choice.id === 'blimp') {
+        state.hasBalloon = true;
+      }
+
+      // Spawn more strolling people & make nearby people react with thought bubbles!
+      spawnTownspeople(choice.grade === 'good' ? 4 : 2);
+      scene.people.forEach((p, idx) => {
+        if (idx < 4) {
+          p.quote = choice.crowdQuotes[idx % choice.crowdQuotes.length];
+          p.quoteTimer = 320;
+          if (choice.grade === 'good') {
+            p.holdingMug = true;
+            p.tx = 320 + Math.random() * 180; // rush toward SnoozeBrew!
+          }
+        }
+      });
+
+      const lessonEntry = {
+        day: task.day,
+        icon: task.icon,
+        pillar: task.pillar,
+        proTerm: task.proTerm,
+        secret: choice.secret,
+        picked: choice.label
+      };
+      state.lessons.push(lessonEntry);
+
+      state.taskOpen = false;
+      state.resultData = {
+        task,
+        choice,
+        earnedCust,
+        grossRev,
+        netProfit,
+        coinDelta
+      };
+      renderUI();
+    }
+
+    function nextTask() {
+      SFX.click();
+      state.resultData = null;
+      state.taskIndex += 1;
+      if (state.taskIndex === 4) {
+        // Day 5: Skeptic Skull floats into view!
+        state.skullMood = 'angry';
+        SFX.oops();
+      }
+      if (state.taskIndex >= TASKS.length) {
+        SFX.win();
+        launchFirework();
+        setTimeout(launchFirework, 280);
+        state.mode = 'summary';
+      } else {
+        setTimeout(() => SFX.pop(), 220);
+      }
+      renderUI();
+    }
+
+    function toggleMenu() {
+      SFX.click();
+      state.showMenuOverlay = !state.showMenuOverlay;
+      renderUI();
+    }
+
+    function backToTitle() {
+      SFX.click();
+      state.mode = 'title';
+      state.showMenuOverlay = false;
+      state.taskOpen = false;
+      state.resultData = null;
+      renderUI();
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      renderUI();
+    }
+
+    // =========================================================
+    // PIXEL-ART CANVAS RENDERER (FAITHFUL TO REFERENCE IMAGE!)
+    // =========================================================
+    function drawTwilightBackdrop(ctx) {
+      // 1. Twilight plum-to-indigo sky gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#5a3146');
+      sky.addColorStop(0.42, '#43274a');
+      sky.addColorStop(0.75, '#302049');
+      sky.addColorStop(1, '#251c45');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Retro Synthwave Perspective Grid on the lower half
+      const horizonY = 232;
+      ctx.strokeStyle = 'rgba(167, 139, 250, 0.22)';
+      ctx.lineWidth = 1;
+      // Horizontal receding lines
+      for (let i = 0; i < 8; i++) {
+        const t = i / 7;
+        const y = horizonY + Math.pow(t, 1.45) * (H - horizonY - 24);
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+      }
+      // Radiating vertical perspective lines
+      for (let i = -8; i <= 8; i++) {
+        ctx.beginPath();
+        ctx.moveTo(W / 2 + i * 38, horizonY);
+        ctx.lineTo(W / 2 + i * 115, H);
+        ctx.stroke();
+      }
+
+      // 3. Twinkling 4-point pixel stars
+      for (const st of scene.stars) {
+        const pulse = (Math.sin(scene.tick * 0.06 + st.phase) + 1) / 2;
+        ctx.fillStyle = pulse > 0.65 ? '#ffffff' : 'rgba(245, 208, 254, 0.55)';
+        const s = st.size;
+        ctx.fillRect(st.x, st.y, s, s);
+        if (s >= 4 && pulse > 0.55) {
+          ctx.fillRect(st.x - 3, st.y + 1, 10, 2);
+          ctx.fillRect(st.x + 1, st.y - 3, 2, 10);
+        }
+      }
+
+      // 4. Glowing Golden Pixel Moon (upper left-center like screenshot!)
+      drawPixelMoon(ctx, 245, 52);
+
+      // 5. Drifting Pixel Purple/Peach Clouds
+      for (const cl of scene.clouds) {
+        drawPixelCloud(ctx, cl.x, cl.y, cl.w);
+      }
+    }
+
+    function drawPixelMoon(ctx, cx, cy) {
+      const r = 28;
+      for (let py = -r; py <= r; py += 4) {
+        for (let px = -r; px <= r; px += 4) {
+          const d = Math.hypot(px, py);
+          if (d <= r) {
+            const isCrater = (px > 4 && px < 14 && py > -6 && py < 6) || (px > -14 && px < -6 && py > 8 && py < 16);
+            ctx.fillStyle = isCrater ? '#eab308' : d > r - 5 ? '#facc15' : '#fef08a';
+            ctx.fillRect(cx + px, cy + py, 4, 4);
+          }
+        }
+      }
+    }
+
+    function drawPixelCloud(ctx, x, y, w) {
+      ctx.fillStyle = '#5b21b6';
+      ctx.fillRect(x, y + 12, w, 8);
+      ctx.fillStyle = '#8b5cf6';
+      ctx.fillRect(x + 8, y + 6, w - 16, 10);
+      ctx.fillStyle = '#c4b5fd';
+      ctx.fillRect(x + 18, y, w - 36, 10);
+      ctx.fillStyle = '#fbcfe8';
+      ctx.fillRect(x + 24, y + 2, w - 50, 4);
+    }
+
+    function drawPixelIcicles(ctx, x, y, big = false) {
+      const cols = big ? [16, 28, 22, 12] : [14, 24, 12];
+      cols.forEach((h, i) => {
+        const ix = x + i * 8;
+        ctx.fillStyle = '#0284c7';
+        ctx.fillRect(ix, y, 8, h);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(ix + 2, y, 4, Math.max(4, h - 4));
+        ctx.fillStyle = '#e0f2fe';
+        ctx.fillRect(ix + 2, y, 2, Math.max(4, h - 10));
+      });
+    }
+
+    function drawPixelFox(ctx, x, y) {
+      const tailWag = Math.sin(scene.tick * 0.08) > 0 ? 0 : 2;
+      // Fluffy tail
+      ctx.fillStyle = '#e9d5ff';
+      ctx.fillRect(x - 12, y + 8 - tailWag, 12, 12);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x - 14, y + 4 - tailWag, 8, 8);
+      // Body
+      ctx.fillStyle = '#c084fc';
+      ctx.fillRect(x, y + 12, 26, 12);
+      ctx.fillStyle = '#f3e8ff';
+      ctx.fillRect(x + 6, y + 16, 16, 8);
+      // Head
+      ctx.fillStyle = '#d8b4fe';
+      ctx.fillRect(x + 14, y, 20, 16);
+      // Ears
+      ctx.fillStyle = '#a855f7';
+      ctx.fillRect(x + 14, y - 6, 6, 6);
+      ctx.fillRect(x + 28, y - 6, 6, 6);
+      ctx.fillStyle = '#fbcfe8';
+      ctx.fillRect(x + 16, y - 4, 2, 4);
+      ctx.fillRect(x + 30, y - 4, 2, 4);
+      // Eyes & nose
+      ctx.fillStyle = '#1e1b4b';
+      ctx.fillRect(x + 18, y + 6, 3, 3);
+      ctx.fillRect(x + 27, y + 6, 3, 3);
+      ctx.fillRect(x + 23, y + 10, 3, 2);
+    }
+
+    function drawPixelTree(ctx, x, y) {
+      // Trunk
+      ctx.fillStyle = '#5c3a21';
+      ctx.fillRect(x + 36, y + 66, 22, 56);
+      ctx.fillStyle = '#3f2614';
+      ctx.fillRect(x + 50, y + 66, 8, 56);
+      // Canopy pixel clusters
+      const blobs = [
+        [10, 34, 40, 34, '#065f46'],
+        [44, 26, 48, 42, '#065f46'],
+        [18, 12, 54, 42, '#059669'],
+        [6, 44, 34, 26, '#047857'],
+        [52, 42, 38, 28, '#047857'],
+        [24, 16, 38, 26, '#10b981'],
+        [34, 22, 24, 16, '#34d399']
+      ];
+      blobs.forEach(([bx, by, bw, bh, c]) => {
+        ctx.fillStyle = c;
+        ctx.fillRect(x + bx, y + by, bw, bh);
+      });
+      // Little light-mint highlights
+      ctx.fillStyle = '#6ee7b7';
+      ctx.fillRect(x + 28, y + 20, 6, 6);
+      ctx.fillRect(x + 54, y + 32, 6, 6);
+      ctx.fillRect(x + 18, y + 48, 6, 6);
+    }
+
+    function drawCastleTower(ctx, x, y) {
+      // Stone body
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(x, y + 20, 74, 152);
+      // Pixel stone brick checkerboard texture
+      for (let r = 0; r < 14; r++) {
+        for (let c = 0; c < 6; c++) {
+          ctx.fillStyle = (r + c) % 2 === 0 ? '#94a3b8' : '#e2e8f0';
+          ctx.fillRect(x + 4 + c * 11, y + 24 + r * 10, 9, 8);
+        }
+      }
+      // Battlements (top crenellations)
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(x - 6, y + 6, 86, 16);
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(x - 6, y - 4, 16, 12);
+      ctx.fillRect(x + 20, y - 4, 16, 12);
+      ctx.fillRect(x + 46, y - 4, 16, 12);
+      ctx.fillRect(x + 68, y - 4, 12, 12);
+
+      // Arched dark windows + doorway
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(x + 26, y + 48, 20, 28);
+      ctx.fillRect(x + 26, y + 122, 22, 46);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(x + 30, y + 52, 12, 24);
+      ctx.fillRect(x + 30, y + 128, 14, 40);
+
+      // Crackling Pixel Flame Torch on Top!
+      const flick = Math.sin(scene.tick * 0.25) * 3;
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(x + 25, y - 22 - flick, 24, 20 + flick);
+      ctx.fillStyle = '#f97316';
+      ctx.fillRect(x + 29, y - 28 + flick * 0.5, 16, 22);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(x + 33, y - 20, 8, 14);
+    }
+
+    function drawGrassAndSunflowers(ctx) {
+      // Cozy footpath strip right above grass
+      ctx.fillStyle = '#3b2d5c';
+      ctx.fillRect(0, 358, W, 24);
+      ctx.fillStyle = '#4c3a75';
+      for (let x = 10; x < W; x += 36) {
+        ctx.fillRect(x, 364, 24, 8);
+      }
+
+      // Lush Pixel Grass Bottom Strip
+      ctx.fillStyle = '#15803d';
+      ctx.fillRect(0, 382, W, 48);
+      ctx.fillStyle = '#22c55e';
+      for (let x = 0; x < W; x += 12) {
+        const h = 8 + ((x * 7) % 10);
+        ctx.fillRect(x, 382 - h / 2, 10, h);
+      }
+      ctx.fillStyle = '#4ade80';
+      for (let x = 6; x < W; x += 24) {
+        ctx.fillRect(x, 386, 6, 6);
+      }
+      // Tiny blue & pink pixel flowers
+      for (let x = 22; x < W - 20; x += 48) {
+        ctx.fillStyle = x % 96 === 22 ? '#38bdf8' : '#f472b6';
+        ctx.fillRect(x, 398, 5, 5);
+      }
+
+      // Tall Pixel Sunflowers (just like the reference!)
+      [298, 336, 512, 650].forEach((sx) => {
+        ctx.fillStyle = '#16a34a';
+        ctx.fillRect(sx + 6, 364, 4, 24);
+        ctx.fillRect(sx + 2, 372, 4, 4);
+        ctx.fillRect(sx + 10, 376, 4, 4);
+        // Petals
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(sx, 352, 16, 16);
+        ctx.fillStyle = '#fef08a';
+        ctx.fillRect(sx + 2, 350, 12, 4);
+        // Brown center
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(sx + 4, 356, 8, 8);
+      });
+    }
+
+    function drawPixelSword(ctx, x, y) {
+      const bob = Math.sin(scene.tick * 0.07) * 4;
+      ctx.save();
+      ctx.translate(x, y + bob);
+      ctx.rotate(-0.65);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(-4, -30, 8, 28);
+      ctx.fillStyle = '#bae6fd';
+      ctx.fillRect(-2, -30, 3, 24);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(-12, -2, 24, 6);
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(-3, 4, 6, 12);
+      ctx.restore();
+    }
+
+    function drawPixelSkull(ctx, x, y, happy = false) {
+      const bob = Math.sin(scene.tick * 0.08 + 1) * 5;
+      const sy = y + bob;
+      ctx.fillStyle = happy ? '#fef08a' : '#f8fafc';
+      ctx.fillRect(x, sy, 34, 26);
+      ctx.fillRect(x + 4, sy - 4, 26, 6);
+      ctx.fillRect(x + 6, sy + 26, 22, 8);
+      // Eyes
+      ctx.fillStyle = happy ? '#16a34a' : '#ef4444';
+      ctx.fillRect(x + 6, sy + 10, 7, 7);
+      ctx.fillRect(x + 21, sy + 10, 7, 7);
+      // Teeth / Smile
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(x + 10, sy + 26, 3, 6);
+      ctx.fillRect(x + 16, sy + 26, 3, 6);
+      ctx.fillRect(x + 22, sy + 26, 3, 6);
+      if (happy) {
+        ctx.fillStyle = '#f43f5e';
+        ctx.fillRect(x + 14, sy - 14, 6, 6);
+      }
+    }
+
+    function drawPixelMugIcon(ctx, x, y) {
+      // Classic grey mug with golden crown (exact nod to the SnoozeBrew screenshot!)
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(x, y, 26, 32);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(x + 3, y + 3, 18, 26);
+      // Handle
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(x + 26, y + 7, 7, 16);
+      ctx.fillStyle = '#302049';
+      ctx.fillRect(x + 26, y + 11, 4, 8);
+      // Golden Crown emblem
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(x + 6, y + 16, 14, 6);
+      ctx.fillRect(x + 6, y + 12, 3, 4);
+      ctx.fillRect(x + 11, y + 11, 4, 5);
+      ctx.fillRect(x + 17, y + 12, 3, 4);
+    }
+
+    function drawBrewHouseBuilding(ctx) {
+      const bx = 268;
+      const by = 186;
+      const bw = 284;
+      const bh = 172;
+
+      // Ground shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.3)';
+      ctx.fillRect(bx - 12, by + bh - 4, bw + 24, 14);
+
+      // Cozy Timber & Stone Walls (upgrades visually with shopLevel!)
+      const wallMain = state.shopLevel >= 3 ? '#f1f5f9' : '#7c4a2d';
+      const wallTrim = state.shopLevel >= 3 ? '#facc15' : '#4a2b18';
+      ctx.fillStyle = wallMain;
+      ctx.fillRect(bx, by + 34, bw, bh - 34);
+      // Wood beams / gold trim
+      ctx.fillStyle = wallTrim;
+      ctx.fillRect(bx, by + 34, 10, bh - 34);
+      ctx.fillRect(bx + bw - 10, by + 34, 10, bh - 34);
+      ctx.fillRect(bx, by + 84, bw, 6);
+
+      // Sloped Pixel Roof
+      const roofColor = state.shopLevel >= 3 ? '#0284c7' : state.shopLevel >= 1 ? '#7c3aed' : '#4c1d95';
+      const roofLight = state.shopLevel >= 3 ? '#38bdf8' : state.shopLevel >= 1 ? '#a78bfa' : '#6d28d9';
+      for (let i = 0; i < 5; i++) {
+        ctx.fillStyle = i % 2 === 0 ? roofColor : roofLight;
+        ctx.fillRect(bx - 18 + i * 10, by + 28 - i * 8, bw + 36 - i * 20, 10);
+      }
+
+      // Cute Pixel Fox perched on SnoozeBrew roof!
+      drawPixelFox(ctx, bx + bw - 56, by - 22);
+
+      // Glowing Fairy Lights (unlocked on Day 2!)
+      if (state.hasFairyLights || state.shopLevel >= 2) {
+        const colors = ['#fde047', '#f472b6', '#38bdf8', '#4ade80'];
+        for (let i = 0; i < 11; i++) {
+          const lx = bx - 8 + i * 28;
+          const ly = by + 36 + Math.sin(i * 0.9) * 5;
+          ctx.fillStyle = colors[(i + Math.floor(scene.tick / 18)) % colors.length];
+          ctx.fillRect(lx, ly, 6, 6);
+        }
+      }
+
+      // Glowing Shop Signboard
+      ctx.fillStyle = '#1e1b4b';
+      ctx.fillRect(bx + 36, by + 46, bw - 72, 32);
+      ctx.strokeStyle = '#facc15';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(bx + 36, by + 46, bw - 72, 32);
+      // Mini mug icon on sign
+      drawPixelMugIcon(ctx, bx + 44, by + 46);
+      ctx.fillStyle = '#fef08a';
+      ctx.font = 'bold 14px monospace';
+      ctx.fillText(state.signText.slice(0, 15), bx + 82, by + 67);
+
+      // Warm Glowing Cafe Windows
+      [bx + 26, bx + bw - 82].forEach((wx) => {
+        ctx.fillStyle = '#451a03';
+        ctx.fillRect(wx - 4, by + 100, 62, 46);
+        ctx.fillStyle = '#fde047';
+        ctx.fillRect(wx, by + 104, 54, 38);
+        ctx.fillStyle = '#fef9c3';
+        ctx.fillRect(wx + 4, by + 108, 18, 14);
+        // Window muntins
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(wx + 25, by + 104, 4, 38);
+        ctx.fillRect(wx, by + 121, 54, 4);
+      });
+
+      // Double Cafe Doors (center)
+      ctx.fillStyle = '#451a03';
+      ctx.fillRect(bx + 114, by + 98, 56, 74);
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(bx + 118, by + 102, 22, 70);
+      ctx.fillRect(bx + 144, by + 102, 22, 70);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(bx + 136, by + 134, 3, 6);
+      ctx.fillRect(bx + 146, by + 134, 3, 6);
+
+      // Cozy Outdoor Lantern Tables (unlocked Day 3!)
+      if (state.hasOutdoorTables) {
+        [bx - 52, bx + bw + 18].forEach((tx) => {
+          ctx.fillStyle = '#78350f';
+          ctx.fillRect(tx, by + 142, 34, 8);
+          ctx.fillRect(tx + 14, by + 150, 6, 20);
+          // Warm mug on table
+          ctx.fillStyle = '#fde047';
+          ctx.fillRect(tx + 12, by + 134, 8, 8);
+        });
+      }
+    }
+
+    function drawChibiPerson(ctx, x, y, hairColor, tunicColor, bob, isManager, holdingMug = false) {
+      const py = y + Math.sin(bob) * 2.2;
+      // Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.3)';
+      ctx.fillRect(x - 11, y + 14, 22, 5);
+      // Boots
+      ctx.fillStyle = '#1e1b4b';
+      ctx.fillRect(x - 7, py + 7, 6, 8);
+      ctx.fillRect(x + 1, py + 7, 6, 8);
+      // Tunic / Apron
+      ctx.fillStyle = tunicColor;
+      ctx.fillRect(x - 10, py - 8, 20, 16);
+      if (isManager) {
+        // Manager's crisp SnoozeBrew Apron + Golden Badge!
+        ctx.fillStyle = '#fef3c7';
+        ctx.fillRect(x - 6, py - 5, 12, 13);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(x - 3, py - 2, 6, 4);
+      }
+      // Cute Round Pixel Head (matches bottom-left blonde hero in reference!)
+      ctx.fillStyle = '#fed7aa';
+      ctx.fillRect(x - 10, py - 24, 20, 16);
+      // Hair
+      ctx.fillStyle = hairColor;
+      ctx.fillRect(x - 12, py - 28, 24, 8);
+      ctx.fillRect(x - 12, py - 22, 4, 8);
+      ctx.fillRect(x + 8, py - 22, 4, 8);
+      // Bright eyes + rosy cheeks
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(x - 6, py - 18, 3, 4);
+      ctx.fillRect(x + 3, py - 18, 3, 4);
+      ctx.fillStyle = '#fb7185';
+      ctx.fillRect(x - 8, py - 14, 3, 2);
+      ctx.fillRect(x + 5, py - 14, 3, 2);
+
+      // Manager Golden Crown!
+      if (isManager) {
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(x - 8, py - 34, 16, 6);
+        ctx.fillRect(x - 8, py - 38, 4, 4);
+        ctx.fillRect(x - 2, py - 39, 4, 5);
+        ctx.fillRect(x + 4, py - 38, 4, 4);
+      }
+
+      // Holding a tiny glowing brew mug!
+      if (holdingMug) {
+        ctx.fillStyle = '#fde047';
+        ctx.fillRect(x + 10, py - 6, 7, 9);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(x + 11, py - 9, 5, 3);
+      }
+    }
+
+    function drawManagerTaskBubble(ctx) {
+      if (state.mode !== 'play' || state.resultData || state.taskIndex >= TASKS.length) return;
+      const task = TASKS[state.taskIndex];
+      const mx = scene.manager.x;
+      const my = scene.manager.y;
+      const bob = Math.sin(scene.tick * 0.1) * 4;
+
+      const label = state.taskOpen
+        ? `${task.icon} Picking strategy...`
+        : `❗ ${task.shortBubble} (Click!)`;
+
+      ctx.font = 'bold 13px monospace';
+      const tw = ctx.measureText(label).width + 26;
+      const bx = clamp(mx - tw / 2, 16, W - tw - 16);
+      const by = my - 88 + bob;
+
+      // Bubble Glow
+      ctx.fillStyle = state.taskOpen ? 'rgba(147, 197, 253, 0.25)' : 'rgba(250, 204, 21, 0.28)';
+      ctx.fillRect(bx - 4, by - 4, tw + 8, 40);
+
+      // Bubble Box
+      ctx.fillStyle = state.taskOpen ? '#1e293b' : '#fef08a';
+      ctx.fillRect(bx, by, tw, 32);
+      ctx.strokeStyle = state.taskOpen ? '#93c5fd' : '#ca8a04';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(bx, by, tw, 32);
+
+      // Pointer triangle down to Manager's head
+      ctx.fillStyle = state.taskOpen ? '#1e293b' : '#fef08a';
+      ctx.fillRect(mx - 6, by + 32, 12, 6);
+      ctx.fillRect(mx - 3, by + 38, 6, 4);
+
+      // Text
+      ctx.fillStyle = state.taskOpen ? '#f8fafc' : '#1e1b4b';
+      ctx.fillText(label, bx + 13, by + 21);
+
+      // Store clickable hitbox for canvas click
+      scene.bubbleRect = { x: bx - 8, y: by - 8, w: tw + 16, h: 52 };
+    }
+
+    function drawTitleCanvas(ctx) {
+      drawTwilightBackdrop(ctx);
+
+      // Outer rounded white frame just like the screenshot!
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+      ctx.lineWidth = 3;
+      roundRect(ctx, 84, 48, W - 168, H - 96, 26);
+      ctx.fillStyle = 'rgba(28, 19, 46, 0.56)';
+      ctx.fill();
+      ctx.stroke();
+
+      // Icicles hanging from top border
+      drawPixelIcicles(ctx, 118, 49, false);
+      drawPixelIcicles(ctx, W - 186, 49, true);
+
+      // Cute Pixel Fox perched on top border!
+      drawPixelFox(ctx, 500, 24);
+
+      // Floating Pixel Skull (left) & Diamond Sword (right)
+      drawPixelSkull(ctx, 36, 136, false);
+      drawPixelSword(ctx, W - 46, 152);
+
+      // Grass + Sunflowers bottom strip
+      drawGrassAndSunflowers(ctx);
+
+      // Lush Pixel Tree (left) & Castle Watchtower (right)
+      drawPixelTree(ctx, 10, 272);
+      drawCastleTower(ctx, W - 96, 214);
+
+      // Blonde Pixel Hero standing by the tree (bottom-left like reference!)
+      drawChibiPerson(ctx, 134, 376, '#facc15', '#38bdf8', scene.tick * 0.08, false, false);
+
+      // Bottom-left Hearts & Bottom-right Diamonds inside the frame!
+      ctx.font = '18px monospace';
+      for (let i = 0; i < 5; i++) {
+        ctx.fillText('❤️', 152 + i * 24, 364);
+        ctx.fillText('💎', W - 266 + i * 24, 364);
+      }
+    }
+
+    function drawPlayCanvas(ctx) {
+      drawTwilightBackdrop(ctx);
+
+      // Subtle decorative icicles at corners & floating sword on far right
+      drawPixelIcicles(ctx, 16, 0, false);
+      drawPixelIcicles(ctx, W - 56, 0, true);
+      drawPixelSword(ctx, W - 36, 128);
+
+      // Skeptic Skull appears in Day 5+!
+      if (state.skullMood !== 'none') {
+        drawPixelSkull(ctx, 138, 144, state.skullMood === 'happy');
+      }
+
+      // Flying SnoozeBrew Crown Balloon (if chosen on Day 6!)
+      if (state.hasBalloon) {
+        const bx = scene.balloonX;
+        const by = 52 + Math.sin(scene.tick * 0.06) * 6;
+        ctx.fillStyle = '#f43f5e';
+        ctx.fillRect(bx, by, 104, 42);
+        ctx.fillStyle = '#fda4af';
+        ctx.fillRect(bx + 6, by + 6, 92, 10);
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(bx + 36, by + 42, 32, 10);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12px monospace';
+        ctx.fillText('SNOOZEBREW!', bx + 12, by + 27);
+      }
+
+      // Grass & Sunflowers + Tree & Castle Watchtower framing SnoozeBrew!
+      drawGrassAndSunflowers(ctx);
+      drawPixelTree(ctx, 6, 266);
+      drawCastleTower(ctx, W - 88, 212);
+
+      // Center: SNOOZEBREW!
+      drawBrewHouseBuilding(ctx);
+
+      // Strolling Townspeople around SnoozeBrew!
+      for (const p of scene.people) {
+        drawChibiPerson(ctx, p.x, p.y, p.hair, p.tunic, p.bob, false, p.holdingMug);
+      }
+
+      // THE MANAGER (center-front, controllable with A/D or Left/Right!)
+      const m = scene.manager;
+      drawChibiPerson(ctx, m.x, m.y, '#facc15', '#38bdf8', m.walk, true, true);
+
+      // Manager Nameplate
+      ctx.font = 'bold 11px monospace';
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+      ctx.fillRect(m.x - 32, m.y + 18, 64, 15);
+      ctx.fillStyle = '#fde047';
+      ctx.fillText('MANAGER', m.x - 24, m.y + 29);
+
+      // People's Speech Bubbles (drawn cleanly above characters)
+      for (const p of scene.people) {
+        if (p.quote && p.quoteTimer > 0) {
+          ctx.font = 'bold 11px monospace';
+          const tw = ctx.measureText(p.quote).width + 12;
+          const qx = clamp(p.x - tw / 2, 10, W - tw - 10);
+          const qy = p.y - 46;
+          ctx.fillStyle = 'rgba(20, 14, 38, 0.9)';
+          ctx.fillRect(qx, qy, tw, 20);
+          ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(qx, qy, tw, 20);
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillText(p.quote, qx + 6, qy + 14);
+        }
+      }
+
+      // FLOATING TASK BUBBLE DIRECTLY OVER MANAGER'S HEAD!
+      drawManagerTaskBubble(ctx);
+
+      // Particles & Floating Stat Popups
+      for (const pt of scene.particles) {
+        ctx.fillStyle = pt.color;
+        ctx.fillRect(pt.x, pt.y, pt.size, pt.size);
+      }
+      for (const pp of scene.popups) {
+        ctx.font = 'bold 14px monospace';
+        ctx.fillStyle = 'rgba(0,0,0,0.75)';
+        ctx.fillText(pp.text, pp.x - 36 + 1, pp.y + 1);
+        ctx.fillStyle = pp.color;
+        ctx.fillText(pp.text, pp.x - 36, pp.y);
+      }
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function tickScene() {
+      scene.tick++;
+
+      // Drift clouds
+      for (const cl of scene.clouds) {
+        cl.x += cl.speed;
+        if (cl.x > W + 40) cl.x = -cl.w - 20;
+      }
+
+      if (state.mode === 'play') {
+        // Optional left/right Manager strolling with keyboard
+        const m = scene.manager;
+        let move = 0;
+        if (scene.keys['ArrowLeft'] || scene.keys['KeyA']) move -= 1;
+        if (scene.keys['ArrowRight'] || scene.keys['KeyD']) move += 1;
+        if (move !== 0) {
+          m.x = clamp(m.x + move * 2.8, 120, W - 120);
+          m.walk += 0.25;
+        } else {
+          m.walk += 0.05;
+        }
+
+        // Strolling townspeople
+        for (const p of scene.people) {
+          p.bob += 0.14;
+          if (p.quoteTimer > 0) p.quoteTimer--;
+          const dist = p.tx - p.x;
+          if (Math.abs(dist) < 8 || Math.random() < 0.005) {
+            p.tx = 115 + Math.random() * (W - 230);
+          } else {
+            p.x += Math.sign(dist) * p.speed;
+          }
+        }
+
+        // Particles & Popups
+        for (let i = scene.particles.length - 1; i >= 0; i--) {
+          const pt = scene.particles[i];
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          pt.vy += 0.08;
+          pt.life--;
+          if (pt.life <= 0) scene.particles.splice(i, 1);
+        }
+        for (let i = scene.popups.length - 1; i >= 0; i--) {
+          const pp = scene.popups[i];
+          pp.y -= 0.55;
+          pp.life--;
+          if (pp.life <= 0) scene.popups.splice(i, 1);
+        }
+
+        if (state.hasBalloon) {
+          scene.balloonX += 0.85;
+          if (scene.balloonX > W + 120) scene.balloonX = -140;
+        }
+        if (state.hasFireworks && scene.tick % 130 === 0) {
+          launchFirework();
+        }
+      }
+
+      const canvas = document.getElementById('stageCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        if (state.mode === 'title') drawTitleCanvas(ctx);
+        else drawPlayCanvas(ctx);
+      }
+
+      scene.raf = requestAnimationFrame(tickScene);
+    }
+
+    // Canvas click handler: click task bubble over Manager's head OR click townspeople to hear them!
+    function onCanvasClick(e) {
+      if (state.mode !== 'play') return;
+      const canvas = document.getElementById('stageCanvas');
+      const rect = canvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * W;
+      const y = ((e.clientY - rect.top) / rect.height) * H;
+
+      // Did they click the Manager or the floating Task Bubble above their head?
+      const b = scene.bubbleRect;
+      const hitBubble = b && x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
+      const hitManager = Math.hypot(x - scene.manager.x, y - (scene.manager.y - 12)) < 44;
+
+      if ((hitBubble || hitManager) && !state.resultData) {
+        openTaskBubble();
+        return;
+      }
+
+      // Clicking a strolling townsperson pops a fun live comment!
+      for (const p of scene.people) {
+        if (Math.hypot(x - p.x, y - (p.y - 10)) < 26) {
+          const chatter = state.customers > 400
+            ? ['"Best brew in the realm! ☕"', '"Heard about you from a friend!"', '"Love this cozy spot!"']
+            : ['"Ooh, what is SnoozeBrew?"', '"Smells amazing over there!"', '"Wonder what\'s on the menu?"'];
+          p.quote = chatter[Math.floor(Math.random() * chatter.length)];
+          p.quoteTimer = 200;
+          SFX.pop();
+          return;
+        }
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      scene.keys[e.code] = true;
+      if ((e.code === 'Space' || e.code === 'Enter') && state.mode === 'play' && !state.taskOpen && !state.resultData) {
+        e.preventDefault();
+        openTaskBubble();
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      scene.keys[e.code] = false;
+    });
+
+    // =========================================================
+    // UI RENDERER (RETRO PIXEL-RPG FRAME + CHOICE TRAY)
+    // =========================================================
+    function renderHeartsRow(count) {
+      return Array.from({ length: 5 }, (_, i) => `<span class="${i < count ? '' : 'opacity-25'}">❤️</span>`).join('');
+    }
+    function renderGemsRow(count) {
+      return Array.from({ length: 5 }, (_, i) => `<span class="${i < count ? '' : 'opacity-25'}">💎</span>`).join('');
+    }
+
+    function getFinalArchetype() {
+      if (state.hasBalloon) return { icon: '🎈', title: 'Sky-Balloon Showstopper', desc: 'Your giant glowing crown balloon became local folklore! Bold, loud, and unforgettable.' };
+      if (state.customers >= 1000 && state.hearts >= 4) return { icon: '👑', title: 'Grand Master of SnoozeBrew', desc: 'Over 1,000 happy customers, booming gold reserves, and sky-high trust! You mastered the full marketing playbook.' };
+      if (state.customers >= 1000) return { icon: '🚀', title: 'Viral Tavern Tycoon', desc: 'You smashed the 1,000-customer launch goal and packed the whole courtyard!' };
+      return { icon: '☕', title: 'Rising SnoozeBrew Strategist', desc: 'Awesome first run! You saw firsthand how audience, hooks, pricing, and trust shape a real business.' };
+    }
+
+    function renderUI() {
+      const app = document.getElementById('app');
+
+      // Keep canvas alive if it already exists on the page so animation never flickers!
+      const existingCanvas = document.getElementById('stageCanvas');
+
+      if (state.mode === 'title') {
+        app.innerHTML = `
+          <div class="relative rounded-2xl overflow-hidden border-2 border-[var(--border)] shadow-xl bg-[#251c45]">
+            <canvas id="stageCanvas" width="${W}" height="${H}" class="w-full h-auto block"></canvas>
+
+            <!-- Exact Reference-Style Center Welcome Overlay -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-4 pb-6">
+              <div class="flex items-center gap-2 text-xs sm:text-sm font-bold tracking-widest text-amber-200 mb-1">
+                <span>🪙</span>
+                <span>SNOOZEBREW</span>
+                <span>🪙</span>
+              </div>
+              <div class="flex items-center gap-3 mb-5">
+                <span class="text-3xl sm:text-4xl">🍺</span>
+                <h1 class="text-3xl sm:text-5xl font-black tracking-wider text-white drop-shadow-[0_4px_0_rgba(0,0,0,0.55)]">
+                  WELCOME
+                </h1>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pointer-events-auto">
+                <button onclick="toggleMenu()" class="pill-btn px-6 py-2.5 rounded-full bg-[#ffd65c] text-[#1e1b4b] font-black text-xs sm:text-sm tracking-wider cursor-pointer">
+                  MENU
+                </button>
+                <button onclick="startPlay()" class="pill-btn px-8 py-2.5 rounded-full bg-[#7aa7f7] text-[#0f172a] font-black text-xs sm:text-sm tracking-wider cursor-pointer">
+                  START
+                </button>
+                <button onclick="toggleSound()" class="pill-btn px-6 py-2.5 rounded-full bg-[#ffd65c] text-[#1e1b4b] font-black text-xs sm:text-sm tracking-wider cursor-pointer">
+                  ${soundOn ? 'SFX ON' : 'MUTED'}
+                </button>
+              </div>
+              <p class="mt-4 text-xs text-purple-200/90 text-center max-w-md drop-shadow">
+                Learn marketing the fun way — tasks pop over the Manager's head, you pick the move, and watch the whole town react!
+              </p>
+            </div>
+
+            ${state.showMenuOverlay ? `
+              <div class="absolute inset-0 bg-black/65 flex items-center justify-center p-4 z-20">
+                <div class="animate-pop retro-card rounded-2xl p-5 max-w-md w-full text-white">
+                  <div class="flex items-center justify-between mb-3">
+                    <h2 class="font-black text-base text-amber-300">📜 HOW TO PLAY</h2>
+                    <button onclick="toggleMenu()" class="text-xs px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 cursor-pointer">✕</button>
+                  </div>
+                  <ul class="space-y-2 text-xs sm:text-sm text-purple-100 mb-4">
+                    <li>👑 <strong>Watch the Manager:</strong> Marketing tasks pop right over the Manager's head outside SnoozeBrew.</li>
+                    <li>🎯 <strong>Pick Your Strategy:</strong> Choose A, B, or C to grow from 0 to <strong>1,000 happy customers</strong>!</li>
+                    <li>👥 <strong>Living Pixel Town:</strong> Watch townspeople stroll by, react in speech bubbles, and upgrade your shop.</li>
+                    <li>❤️ <strong>Hearts = Trust</strong> · <strong>💎 Gems = Hype</strong> · <strong>🪙 Gold = Budget</strong></li>
+                  </ul>
+                  <button onclick="startPlay()" class="pill-btn w-full py-2.5 rounded-full bg-[#7aa7f7] text-[#0f172a] font-black text-xs sm:text-sm cursor-pointer">
+                    OPEN SNOOZEBREW →
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      } else if (state.mode === 'play') {
+        const currentTask = TASKS[state.taskIndex];
+        const goalPct = Math.min(100, Math.round((state.customers / 1000) * 100));
+
+        // Build bottom interactive panel (Task prompt / Choices / Reaction)
+        let actionPanel = '';
+
+        if (state.resultData) {
+          const r = state.resultData;
+          const isLast = state.taskIndex + 1 >= TASKS.length;
+          const badgeCls = r.choice.grade === 'good'
+            ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+            : r.choice.grade === 'bad'
+            ? 'bg-rose-500/20 text-rose-400 border-rose-500/40'
+            : 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+
+          actionPanel = `
+            <div class="animate-pop bg-[var(--card)] border-2 border-[var(--border)] rounded-2xl p-4 sm:p-5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold px-3 py-1 rounded-full border ${badgeCls}">
+                  ${r.choice.grade === 'good' ? '✨ GREAT MOVE!' : r.choice.grade === 'bad' ? '😬 TOUGH BREAK!' : '🤔 MIXED RESULTS'}
+                </span>
+                <div class="flex items-center gap-3 text-xs font-bold">
+                  <span class="text-emerald-500">+${r.earnedCust} Fans</span>
+                  <span class="${r.coinDelta >= 0 ? 'text-amber-500' : 'text-rose-500'}">${r.coinDelta >= 0 ? '+' : ''}${r.coinDelta} 🪙</span>
+                </div>
+              </div>
+
+              <h3 class="text-base sm:text-lg font-bold text-[var(--foreground)] mb-1">${r.choice.reactionTitle}</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mb-3">${r.choice.reactionText}</p>
+
+              <!-- Jargon-Free Marketing Secret -->
+              <div class="rounded-xl border border-purple-500/40 bg-purple-500/10 p-3.5 mb-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span class="text-xs font-bold text-purple-400">💡 MARKETING SECRET UNLOCKED</span>
+                  <span class="text-xs text-[var(--muted-foreground)]">Marketers call this: <strong class="text-[var(--foreground)]">${r.task.proTerm}</strong></span>
+                </div>
+                <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">${r.choice.secret}</p>
+              </div>
+
+              <button onclick="nextTask()" class="pill-btn w-full py-2.5 px-5 rounded-full bg-[#7aa7f7] text-[#0f172a] font-black text-sm cursor-pointer">
+                ${isLast ? '🏆 SEE FINAL SNOOZEBREW REPORT!' : `NEXT TASK OVER MANAGER'S HEAD (DAY ${r.task.day + 1}/6) →`}
+              </button>
+            </div>
+          `;
+        } else if (state.taskOpen && currentTask) {
+          actionPanel = `
+            <div class="animate-pop bg-[var(--card)] border-2 border-amber-400/70 rounded-2xl p-4 sm:p-5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-400/20 text-amber-500">
+                  ${currentTask.icon} DAY ${currentTask.day} OF 6 · ${currentTask.pillar.toUpperCase()}
+                </span>
+                <span class="text-xs text-[var(--muted-foreground)]">Your Gold: <strong class="text-amber-500">${state.coins} 🪙</strong></span>
+              </div>
+
+              <p class="text-sm text-[var(--foreground)] mb-4 leading-relaxed">${currentTask.prompt}</p>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                ${currentTask.choices.map(c => {
+                  const canAfford = state.coins >= c.cost || c.cost === 0;
+                  return `
+                    <button
+                      onclick="chooseAnswer('${c.id}')"
+                      ${!canAfford ? 'disabled' : ''}
+                      class="pill-btn text-left p-3.5 rounded-xl border-2 border-[var(--border)] bg-[var(--background)]/75 hover:border-[#7aa7f7] flex flex-col justify-between cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                    >
+                      <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                          <span class="w-6 h-6 rounded-full bg-[#ffd65c] text-[#1e1b4b] font-black text-xs flex items-center justify-center">${c.tag}</span>
+                          <span class="text-xs font-bold ${c.cost === 0 ? 'text-emerald-500' : !canAfford ? 'text-rose-500' : 'text-amber-500'}">
+                            ${c.cost === 0 ? 'FREE' : `${c.cost} 🪙`}
+                          </span>
+                        </div>
+                        <div class="font-bold text-xs sm:text-sm text-[var(--foreground)] mb-1.5 leading-snug">${c.label}</div>
+                        <p class="text-xs text-[var(--muted-foreground)] leading-snug">${c.desc}</p>
+                      </div>
+                      <div class="mt-3 text-xs font-bold text-[#7aa7f7]">Choose ${c.tag} →</div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        } else if (currentTask) {
+          actionPanel = `
+            <div class="animate-pop bg-[var(--card)] border-2 border-[var(--border)] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-amber-400/20 flex items-center justify-center text-2xl animate-float">${currentTask.icon}</div>
+                <div>
+                  <div class="text-xs font-bold text-amber-500">❗ NEW TASK OVER THE MANAGER'S HEAD (DAY ${currentTask.day}/6)</div>
+                  <div class="text-sm font-bold text-[var(--foreground)]">${currentTask.shortBubble}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Click the glowing bubble above the Manager (or press the button) to decide!</div>
+                </div>
+              </div>
+              <button onclick="openTaskBubble()" class="pill-btn px-6 py-2.5 rounded-full bg-[#ffd65c] text-[#1e1b4b] font-black text-xs sm:text-sm cursor-pointer">
+                ANSWER TASK →
+              </button>
+            </div>
+          `;
+        }
+
+        app.innerHTML = `
+          <div class="space-y-3">
+            <!-- Top Retro Status HUD -->
+            <div class="bg-[var(--card)] border-2 border-[var(--border)] rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="font-black text-sm sm:text-base text-[var(--foreground)]">🍺 SNOOZEBREW</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-400 font-bold">Day ${Math.min(state.taskIndex + 1, 6)} / 6</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm">
+                <span title="Gold Coins">🪙 <strong class="text-amber-500">${state.coins.toLocaleString()}</strong></span>
+                <span title="Customers toward 1,000 goal">👥 <strong class="${state.customers >= 1000 ? 'text-emerald-500' : 'text-[var(--foreground)]'}">${state.customers.toLocaleString()}/1,000</strong></span>
+                <span title="Customer Trust (Hearts)">${renderHeartsRow(state.hearts)}</span>
+                <span title="Brand Hype (Gems)">${renderGemsRow(state.gems)}</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button onclick="toggleSound()" class="text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--foreground)] font-bold cursor-pointer">${soundOn ? '🔊' : '🔇'}</button>
+                <button onclick="backToTitle()" class="text-xs px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-bold cursor-pointer">EXIT</button>
+              </div>
+            </div>
+
+            <!-- Live Animated Pixel Scene -->
+            <div class="relative rounded-2xl overflow-hidden border-2 border-[var(--border)] shadow-lg bg-[#251c45]">
+              <canvas id="stageCanvas" width="${W}" height="${H}" class="w-full h-auto block cursor-pointer"></canvas>
+              <!-- Subtle Progress Strip across very top -->
+              <div class="absolute top-2.5 left-3 right-3 flex items-center justify-between pointer-events-none">
+                <div class="px-2.5 py-1 rounded-full bg-[#1d1430]/80 border border-white/25 text-xs text-purple-100">
+                  Goal: <strong class="text-emerald-400">${goalPct}%</strong> · Click people to chat · A/D to stroll
+                </div>
+                <div class="px-2.5 py-1 rounded-full bg-[#1d1430]/80 border border-white/25 text-xs text-amber-200">
+                  Shop Lv.${state.shopLevel + 1}
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Manager Decision / Lesson Panel -->
+            ${actionPanel}
+          </div>
+        `;
+
+        const canvas = document.getElementById('stageCanvas');
+        canvas.addEventListener('click', onCanvasClick);
+      } else if (state.mode === 'summary') {
+        const arch = getFinalArchetype();
+        const hitGoal = state.customers >= 1000;
+        app.innerHTML = `
+          <div class="space-y-4 max-w-3xl mx-auto py-2">
+            <div class="bg-[var(--card)] border-2 border-[var(--border)] rounded-2xl p-6 text-center shadow-md">
+              <div class="text-5xl mb-2">${arch.icon}</div>
+              <div class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 ${hitGoal ? 'bg-emerald-500/20 text-emerald-500' : 'bg-amber-500/20 text-amber-500'}">
+                ${hitGoal ? '🎉 GOAL SMASHED: 1,000+ CUSTOMERS!' : '🍺 LAUNCH WEEK COMPLETE!'}
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-black text-[var(--foreground)] mb-2">${arch.title}</h1>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-lg mx-auto mb-5">${arch.desc}</p>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 text-left">
+                <div class="rounded-xl bg-[var(--secondary)] p-3">
+                  <div class="text-xs text-[var(--muted-foreground)]">Customers</div>
+                  <div class="text-xl font-black ${hitGoal ? 'text-emerald-500' : 'text-[var(--foreground)]'}">${state.customers.toLocaleString()}</div>
+                </div>
+                <div class="rounded-xl bg-[var(--secondary)] p-3">
+                  <div class="text-xs text-[var(--muted-foreground)]">Gold Left</div>
+                  <div class="text-xl font-black text-amber-500">${state.coins.toLocaleString()} 🪙</div>
+                </div>
+                <div class="rounded-xl bg-[var(--secondary)] p-3">
+                  <div class="text-xs text-[var(--muted-foreground)]">Trust</div>
+                  <div class="text-base mt-1">${renderHeartsRow(state.hearts)}</div>
+                </div>
+                <div class="rounded-xl bg-[var(--secondary)] p-3">
+                  <div class="text-xs text-[var(--muted-foreground)]">Hype</div>
+                  <div class="text-base mt-1">${renderGemsRow(state.gems)}</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="startPlay()" class="pill-btn px-7 py-2.5 rounded-full bg-[#7aa7f7] text-[#0f172a] font-black text-sm cursor-pointer">
+                  PLAY AGAIN →
+                </button>
+                <button onclick="backToTitle()" class="pill-btn px-6 py-2.5 rounded-full bg-[#ffd65c] text-[#1e1b4b] font-black text-sm cursor-pointer">
+                  WELCOME SCREEN
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-[var(--card)] border-2 border-[var(--border)] rounded-2xl p-5">
+              <h2 class="text-base sm:text-lg font-black text-[var(--foreground)] mb-1">📖 Your SnoozeBrew Marketing Spellbook</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mb-4">All 6 real-world marketing principles you unlocked while running SnoozeBrew:</p>
+              <div class="space-y-2.5">
+                ${state.lessons.map(l => `
+                  <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-start gap-3">
+                    <div class="w-9 h-9 shrink-0 rounded-lg bg-purple-500/20 flex items-center justify-center text-lg">${l.icon}</div>
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                        <span class="text-xs font-bold text-purple-400">Day ${l.day}: ${l.pillar}</span>
+                        <span class="text-xs text-[var(--muted-foreground)]">(${l.proTerm})</span>
+                      </div>
+                      <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">${l.secret}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Boot!
+    renderUI();
+    tickScene();
+  </script>
+</body>
+</html>
