@@ -3,84 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SnoozeBrew — Cozy Kawaii Marketing Café</title>
-  <meta name="description" content="Learn marketing the fun way in SnoozeBrew, a cozy kawaii storybook café game!" />
+  <title>SnoozeBrew Café — Cozy Kawaii Marketing Game</title>
+  <meta name="description" content="Learn real-world startup marketing the fun way in SnoozeBrew Café! Help Bear Manager navigate 6 daily marketing decisions, delight adorable animal neighbors, and grow to 1,000 fans." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SnoozeBrew Café — Cozy Kawaii Marketing Game" />
+  <meta property="og:description" content="A cozy kawaii browser game that teaches marketing fundamentals — audience, hooks, channels, pricing psychology, trust, and referral loops — in 6 playful days." />
+  <meta property="og:image" content="https://snoozebrew-game.vercel.app/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SnoozeBrew Café — Cozy Kawaii Marketing Game" />
+  <meta name="twitter:description" content="Help Bear Manager grow SnoozeBrew Café from 0 to 1,000 cozy animal fans while learning real marketing fundamentals." />
+  <meta name="twitter:image" content="https://snoozebrew-game.vercel.app/og-preview.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23DFFAF4' stroke='%235C3D34' stroke-width='2'/%3E%3Ccircle cx='9' cy='10' r='4' fill='%23F7B894' stroke='%235C3D34' stroke-width='1.8'/%3E%3Ccircle cx='23' cy='10' r='4' fill='%23F7B894' stroke='%235C3D34' stroke-width='1.8'/%3E%3Cellipse cx='16' cy='18' rx='10' ry='8.5' fill='%23F7B894' stroke='%235C3D34' stroke-width='1.8'/%3E%3Ccircle cx='12' cy='17' r='1.3' fill='%235C3D34'/%3E%3Ccircle cx='20' cy='17' r='1.3' fill='%235C3D34'/%3E%3Cellipse cx='9.5' cy='19.5' rx='2' ry='1.2' fill='%23F88DA0'/%3E%3Cellipse cx='22.5' cy='19.5' rx='2' ry='1.2' fill='%23F88DA0'/%3E%3C/svg%3E" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root {
-      --cream-bg: #FFFBF2;
-      --card-bg: #FFFFFF;
-      --ink: #5C3D34;
-      --ink-muted: #8C6A5E;
-      --border-soft: #EBD8C3;
-      --blush: #F9B4B8;
-      --sage: #6BB384;
-      --butter: #FFE382;
-      --sky: #8AC4E8;
-    }
-    body {
-      background-color: var(--cream-bg);
-      color: var(--ink);
-      font-family: "Quicksand", "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif;
-    }
-    .kawaii-card {
-      background: var(--card-bg);
-      border: 2.5px solid #5C3D34;
-      box-shadow: 0 5px 0 #E6D2BE;
-    }
-    .kawaii-btn {
-      border: 2.5px solid #5C3D34;
-      box-shadow: 0 4px 0 #5C3D34;
-      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
-    }
-    .kawaii-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 5px 0 #5C3D34;
-      filter: brightness(1.03);
-    }
-    .kawaii-btn:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #5C3D34;
-    }
-    @keyframes gentleBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    .animate-bob {
-      animation: gentleBob 2.2s ease-in-out infinite;
-    }
-    @keyframes popIn {
-      0% { opacity: 0; transform: translateY(8px) scale(0.98); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .animate-pop {
-      animation: popIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-  </style>
+  <link rel="stylesheet" href="./styles.min.css" />
 </head>
-<body class="antialiased min-h-screen">
-  <!-- Cozy Pastel Top Announcement Ribbon (inspired by Lily & Stars Studio!) -->
-  <div class="w-full bg-[#F9B4B8] text-[#5C3D34] text-xs font-bold text-center py-1.5 px-3 border-b-2 border-[#5C3D34]/20">
+<body class="antialiased min-h-screen bg-[#FFFBF2] text-[#5C3D34]">
+  <header class="w-full bg-[#F9B4B8] text-[#5C3D34] text-xs font-bold text-center py-2 px-3 border-b-2 border-[#5C3D34]/20">
     ☕ Welcome to SnoozeBrew Street · Learn Marketing the Cozy Way ✨
-  </div>
+  </header>
 
-  <div id="app" class="max-w-5xl mx-auto px-3 py-4 sm:px-5 sm:py-5"></div>
+  <main id="app" class="max-w-5xl mx-auto px-3 py-4 sm:px-5 sm:py-5"></main>
 
   <script>
     // =========================================================
-    // COZY CHIME SOUND ENGINE (WEB AUDIO, ZERO EXTERNAL ASSETS)
+    // COZY CHIME SOUND ENGINE (ONLY STARTS AFTER FIRST USER TAP)
     // =========================================================
     let audioCtx = null;
     let soundOn = true;
+    let hasUserInteracted = false;
+
+    function markUserInteraction() {
+      hasUserInteracted = true;
+    }
+    window.addEventListener('pointerdown', markUserInteraction, { passive: true });
+    window.addEventListener('keydown', markUserInteraction, { passive: true });
 
     function getAudio() {
-      if (!soundOn) return null;
+      if (!soundOn || !hasUserInteracted) return null;
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (AC) audioCtx = new AC();
       }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
       return audioCtx;
     }
 
@@ -117,304 +84,681 @@
     };
 
     // =========================================================
-    // 6 MARKETING TASKS (POP DIRECTLY OVER BEAR MANAGER'S HEAD!)
+    // 6-DAY TASK POOL (2 VARIATIONS PER DAY + REAL TRADE-OFFS!)
     // =========================================================
-    const TASKS = [
-      {
-        day: 1,
-        shortBubble: 'Task 1: Who are we brewing for?',
-        icon: '🎯',
-        pillar: 'Audience & Focus',
-        proTerm: 'Target Market & Positioning',
-        prompt: 'SnoozeBrew just opened between Bunny Bistro and Bear Books! You have 1,000 Coins and fresh cozy cold brew. Cute animal neighbors are strolling past — who should your very first campaign speak to?',
-        choices: [
-          {
-            id: 'everyone',
-            tag: 'A',
-            label: 'Put generic "WE SELL DRINKS" flyers everywhere',
-            cost: 280,
-            desc: 'Try to grab every single animal in town with one super broad, plain message.',
-            delta: { coins: -280, customers: 55, hearts: -1, stars: 0, revPerCust: 2.3 },
-            grade: 'bad',
-            reactionTitle: 'Lots of curious ears, very few stepped inside.',
-            reactionText: 'Neighbors walked right past because "we sell drinks" felt plain and didn\'t feel meant for anyone in particular.',
-            crowdQuotes: ['"Drinks? Like pond water?"', '"Kinda plain flyer..."', '"Maybe later!"'],
-            secret: 'When you try to talk to everyone, nobody feels like you\'re talking to THEM. Pick one specific group first!'
-          },
-          {
-            id: 'niche',
-            tag: 'B',
-            label: 'Focus on cozy readers, artists & sleepy students',
-            cost: 120,
-            desc: 'Leave adorable bookmark coupons at Bear Books and cozy study spots!',
-            delta: { coins: -120, customers: 155, hearts: 1, stars: 1, revPerCust: 2.7 },
-            grade: 'good',
-            reactionTitle: 'Bullseye! Bookworms & sleepy bears hopped right over!',
-            reactionText: 'Readers and cozy crafters felt like SnoozeBrew was made JUST for them — and immediately brought their friends!',
-            crowdQuotes: ['"A café for book lovers?! 🧸"', '"Bringing Froggy & Fox!"', '"Coziest spot on the block!"'],
-            secret: 'Great marketing starts small and sharp. Win 100 people who LOVE you before chasing 100,000 who barely notice.'
-          },
-          {
-            id: 'rival',
-            tag: 'C',
-            label: 'Try to outspend the Giant Big-City Coffee Chain',
-            cost: 240,
-            desc: 'Buy pricey billboards downtown directly across from the biggest chain.',
-            delta: { coins: -240, customers: 85, hearts: 0, stars: 1, revPerCust: 2.4 },
-            grade: 'mid',
-            reactionTitle: 'Hard to out-shout a giant wallet!',
-            reactionText: 'A few animals wandered over, but the huge chain immediately hung a billboard twice as big.',
-            crowdQuotes: ['"Oh, a new café?"', '"Big chain had coupons too."', '"Cute cup though!"'],
-            secret: 'Don\'t fight giants on their favorite battlefield. Win with cozy charm, focus, and personality!'
-          }
-        ]
-      },
-      {
-        day: 2,
-        shortBubble: 'Task 2: Paint our café chalkboard!',
-        icon: '🪧',
-        pillar: 'The Hook',
-        proTerm: 'Value Proposition & Copywriting',
-        prompt: 'Bunnies, frogs, and foxes are slowing down outside SnoozeBrew! You have 2 seconds to make them smile and open the door. What headline do you paint on the front chalkboard?',
-        choices: [
-          {
-            id: 'specs',
-            tag: 'A',
-            label: '"18-Hour Cold-Steeped Single-Origin Arabica, pH 5.1"',
-            cost: 60,
-            desc: 'List all the fancy technical coffee specs so we sound super official.',
-            delta: { coins: -60, customers: 65, hearts: 0, stars: 0, revPerCust: 2.5 },
-            grade: 'mid',
-            reactionTitle: 'Everyone tilted their heads and kept strolling.',
-            reactionText: 'One scholarly owl nodded politely, while Froggy and Kitty had no idea how it tastes or feels.',
-            crowdQuotes: ['"pH 5.1? Is that math?"', '"Sounds like homework!"', '"Cute chalk though."'],
-            secret: 'Features tell what it IS. Benefits tell what it DOES for the buyer. Always lead with the feeling and benefit!'
-          },
-          {
-            id: 'benefit',
-            tag: 'B',
-            label: '"Gentle Wake-Up Energy That Feels Like a Warm Hug"',
-            cost: 60,
-            desc: 'Paint the exact cozy feeling and afternoon boost they\'re craving.',
-            delta: { coins: -60, customers: 185, hearts: 1, stars: 1, revPerCust: 2.8 },
-            grade: 'good',
-            reactionTitle: 'Instant smiling line down the sidewalk!',
-            reactionText: 'Sleepy neighbors immediately pictured sipping a cozy latte in the sun. Wisteria & fairy bunting unlocked!',
-            crowdQuotes: ['"Warm hug in a cup?! YES ☕"', '"I need this right now!"', '"Best sign on the street!"'],
-            secret: 'People don\'t just buy coffee — they buy a happier, cozier afternoon. Sell the transformation, not the ingredients!'
-          },
-          {
-            id: 'funny',
-            tag: 'C',
-            label: '"For Animals Who Hit Snooze 7 Times This Morning 🐾"',
-            cost: 60,
-            desc: 'Go cute, relatable, and funny so everyone giggles and takes a photo.',
-            delta: { coins: -60, customers: 170, hearts: 0, stars: 2, revPerCust: 2.7 },
-            grade: 'good',
-            reactionTitle: 'Everyone is taking selfies with the chalkboard!',
-            reactionText: 'Fox, Bunny, and Chick couldn\'t stop giggling and shared photos across the whole town!',
-            crowdQuotes: ['"Haha that\'s literally me 😂"', '"Sending to the group chat!"', '"7 snoozes = 1 latte!"'],
-            secret: 'Boring is invisible! Playful, relatable humor wins free attention — just make sure folks still get what you sell.'
-          }
-        ]
-      },
-      {
-        day: 3,
-        shortBubble: 'Task 3: Get the whole street buzzing!',
-        icon: '🌸',
-        pillar: 'Channels & Word of Mouth',
-        proTerm: 'Distribution & Earned Media',
-        prompt: 'SnoozeBrew smells incredible! Now Bear Manager asks: how should we spread the word to the whole pastel neighborhood this week?',
-        choices: [
-          {
-            id: 'bards',
-            tag: 'A',
-            label: 'Host a Free Cozy Tasting for 15 Local Animal Creators',
-            cost: 140,
-            desc: 'Invite beloved sketchbook artists, booktubers & neighborhood pals — no script, honest love.',
-            delta: { coins: -140, customers: 220, hearts: 1, stars: 1, revPerCust: 2.9 },
-            grade: 'good',
-            reactionTitle: 'Heartfelt posts bloomed everywhere!',
-            reactionText: 'Everyone trusts their favorite neighborhood pals, so cute animals hopped over from every block!',
-            crowdQuotes: ['"Bunny drew this café!! 🎨"', '"Came from Fox\'s vlog!"', '"Even cuter in real life!"'],
-            secret: 'Small, beloved creators often beat giant celebrities because their community listens to them like real friends.'
-          },
-          {
-            id: 'celebrity',
-            tag: 'B',
-            label: 'Pay One Mega-Famous City Popstar for a 5-Sec Clip',
-            cost: 480,
-            desc: 'Spend almost half your coins for one quick flashy shoutout.',
-            delta: { coins: -480, customers: 130, hearts: -1, stars: 1, revPerCust: 2.6 },
-            grade: 'mid',
-            reactionTitle: 'Lots of views... very few actual visitors.',
-            reactionText: 'Everyone watched the glamorous clip, noticed it felt like a paid ad, and kept scrolling. Ouch, pricey!',
-            crowdQuotes: ['"Whoa, fancy star!"', '"Felt kinda scripted tbh."', '"Wait where\'s the café?"'],
-            secret: 'Big view counts ("vanity metrics") feel exciting, but sales come from trust and fit. Watch your cost per customer!'
-          },
-          {
-            id: 'stunt',
-            tag: 'C',
-            label: 'Throw a Blossom Patio Sip & Sketch Picnic!',
-            cost: 130,
-            desc: 'Set up cozy sidewalk bistro tables, blossom petals & free cute latte art drawings!',
-            delta: { coins: -130, customers: 205, hearts: 1, stars: 2, revPerCust: 2.8 },
-            grade: 'good',
-            reactionTitle: 'MAGIC! The whole street turned into a cozy picnic!',
-            reactionText: 'Cherry blossoms fluttered everywhere and passersby couldn\'t stop filming the adorable patio!',
-            crowdQuotes: ['"BEST PATIO EVER 🌸"', '"Look at the bear latte art!"', '"Bringing everyone here!"'],
-            secret: 'Create an experience charming enough that people WANT to film and share it. Earned buzz beats paid ads!'
-          }
-        ]
-      },
-      {
-        day: 4,
-        shortBubble: 'Task 4: Design the menu prices!',
-        icon: '🧁',
-        pillar: 'Pricing Psychology',
-        proTerm: 'Price Anchoring & Perceived Value',
-        prompt: 'Sidewalk tables are filling up! Time to set your official pastel menu board prices. Remember: pricing affects both profit AND how yummy people assume the café is.',
-        choices: [
-          {
-            id: 'cheap',
-            tag: 'A',
-            label: 'Super Cheap — 1 Coin per Latte!',
-            cost: 20,
-            desc: 'Undercut Bunny Bistro and every café in town! (Barely any profit left.)',
-            delta: { coins: -20, customers: 155, hearts: -1, stars: 0, revPerCust: 1.2 },
-            grade: 'bad',
-            reactionTitle: 'Wait... why did super cheap make neighbors nervous?',
-            reactionText: 'Several animals whispered "Only 1 coin? Is it watered-down?" And you barely earned enough to restock beans.',
-            crowdQuotes: ['"1 coin? Kinda sus..."', '"Is the milk fresh?"', '"Cheap, I guess."'],
-            secret: 'Price signals quality! Being the cheapest often lowers trust and leaves you too little money to keep things awesome.'
-          },
-          {
-            id: 'tiers',
-            tag: 'B',
-            label: '3-Tier Menu: Mini (3) · ★ Cozy Bear Set (5) · Picnic Box (9)',
-            cost: 40,
-            desc: 'Put a cute star badge on the middle "Cozy Bear Set" (latte + warm pastry!).',
-            delta: { coins: -40, customers: 225, hearts: 1, stars: 1, revPerCust: 3.9 },
-            grade: 'good',
-            reactionTitle: '72% of guests ordered the ★ Cozy Bear Set!',
-            reactionText: 'Next to the 9-coin Picnic Box, the 5-coin Cozy Bear Set felt like an irresistible sweet spot!',
-            crowdQuotes: ['"One Cozy Bear Set please! 🥐"', '"Such a great bundle ⭐"', '"Latte + pastry = heaven!"'],
-            secret: 'Humans judge prices by comparison ("anchoring"). Give 3 clear options and most buyers happily pick the sweet middle!'
-          },
-          {
-            id: 'drop',
-            tag: 'C',
-            label: 'Limited Blossom Honey Latte (6 Coins · Only 200 Today)',
-            cost: 50,
-            desc: 'Craft a seasonal pastel honey-blossom cup with a cute live counter.',
-            delta: { coins: -50, customers: 195, hearts: 0, stars: 2, revPerCust: 4.3 },
-            grade: 'good',
-            reactionTitle: 'SOLD OUT before afternoon! Cozy FOMO is real!',
-            reactionText: 'Neighbors who usually say "I\'ll visit next week" hurried right over so they wouldn\'t miss the seasonal cup!',
-            crowdQuotes: ['"Got cup #184!! 🍯"', '"Only 10 left? Running!"', '"Best seasonal drop ever!"'],
-            secret: 'Honest scarcity turns "maybe later" (which usually means never) into "I\'m grabbing one today!"'
-          }
-        ]
-      },
-      {
-        day: 5,
-        shortBubble: 'Task 5: Uh oh — A Grumpy Review!',
-        icon: '🌧️',
-        pillar: 'Trust & Proof',
-        proTerm: 'Social Proof, Transparency & Risk Reversal',
-        prompt: 'Uh oh! A grumpy little Raincloud Critic floated up shouting: "The line took 10 minutes AND this café is probably all cute looks, no taste!" Everyone on the street is watching Bear Manager.',
-        choices: [
-          {
-            id: 'hide',
-            tag: 'A',
-            label: 'Hide the review & pretend nobody waited',
-            cost: 0,
-            desc: 'Erase the grumpy note and stay totally quiet about the busy line.',
-            delta: { coins: 0, customers: 35, hearts: -2, stars: -1, revPerCust: 2.8 },
-            grade: 'bad',
-            reactionTitle: 'Aw man — the neighbors noticed right away!',
-            reactionText: 'Trying to hide an honest complaint made even friendly animals lose trust in the café.',
-            crowdQuotes: ['"Why erase honest notes?"', '"That feels sneaky..."', '"Not cool, Bear."'],
-            secret: 'Hiding mistakes hurts trust 10x more than the mistake itself. Customers forgive a busy line — never feeling tricked.'
-          },
-          {
-            id: 'delight',
-            tag: 'B',
-            label: 'Smile, own the wait + hand out warm mini-cookies in line!',
-            cost: 80,
-            desc: 'Thank the critic warmly, laugh about the rush, and surprise waiting animals with free mini-cookies.',
-            delta: { coins: -80, customers: 235, hearts: 2, stars: 1, revPerCust: 3.2 },
-            grade: 'good',
-            reactionTitle: 'The grumpy cloud turned into a sunny rainbow fan!',
-            reactionText: 'Neighbors adored Bear Manager\'s kindness, and the free warm mini-cookies made waiting feel like a party!',
-            crowdQuotes: ['"FREE COOKIES?! 🍪💛"', '"Sweetest manager ever!"', '"10/10 kindness!"'],
-            secret: 'Honesty + unexpected delight turns skeptics into loyal superfans who cheer for your brand everywhere they go.'
-          },
-          {
-            id: 'proof',
-            tag: 'C',
-            label: 'Put up a Neighbor Love Wall + "Love It or Free" Promise',
-            cost: 65,
-            desc: 'Pin 50 real pastel customer doodles in the window & promise a 100% happy-sip guarantee.',
-            delta: { coins: -65, customers: 250, hearts: 2, stars: 1, revPerCust: 3.2 },
-            grade: 'good',
-            reactionTitle: 'Doubt melted! Shy newcomers streamed right in!',
-            reactionText: 'Seeing adorable real notes from Bunny, Frog & Kitty — plus zero risk — made trying SnoozeBrew effortless!',
-            crowdQuotes: ['"Love it or free? I\'m in!"', '"Look at Froggy\'s 5⭐ doodle!"', '"Zero risk, all cozy!"'],
-            secret: 'People trust OTHER customers ("social proof") way more than brands bragging, and guarantees remove the fear of trying.'
-          }
-        ]
-      },
-      {
-        day: 6,
-        shortBubble: 'Task 6: Final Street Festival Push!',
-        icon: '🎀',
-        pillar: 'Compounding Growth',
-        proTerm: 'Referrals, Retention & Loyalty Loops',
-        prompt: 'Final sunny afternoon of Launch Week! SnoozeBrew is sparkling between Bunny Bistro and Bear Books. Pick one last growth move to cross 1,000 happy animal customers!',
-        choices: [
-          {
-            id: 'referral',
-            tag: 'A',
-            label: 'Launch "Bring a Bestie: Both Get Free Bear Latte Art!"',
-            cost: 75,
-            desc: 'Reward happy regulars every time they bring a friend along for coffee!',
-            delta: { coins: -75, customers: 300, hearts: 1, stars: 1, revPerCust: 3.1 },
-            grade: 'good',
-            reactionTitle: 'UNSTOPPABLE! Besties bringing whole friend groups!',
-            reactionText: 'Every smiling regular brought two pals! Tiny cost, huge trust, and the happiest sidewalk in town!',
-            crowdQuotes: ['"Brought my bestie Bunny! 🐰"', '"Matching bear lattes!!"', '"We\'re regulars forever!"'],
-            secret: 'Happy existing customers are the cheapest, strongest growth engine on Earth. Make sharing easy and rewarding!'
-          },
-          {
-            id: 'comeback',
-            tag: 'B',
-            label: 'Send Cute Pastel Postcards to Past Window-Shoppers',
-            cost: 110,
-            desc: 'Invite neighbors who peeked in earlier this week back for today\'s special.',
-            delta: { coins: -110, customers: 265, hearts: 1, stars: 1, revPerCust: 3.4 },
-            grade: 'good',
-            reactionTitle: 'Jackpot! They just needed one warm reminder!',
-            reactionText: 'Dozens of animals who meant to stop by earlier smiled at the postcard and strolled straight in!',
-            crowdQuotes: ['"Aww loved the postcard 💌"', '"Almost forgot to visit!"', '"So glad I came back!"'],
-            secret: 'Most people need 5–7 friendly reminders before buying. Following up with warm fans beats chasing total strangers!'
-          },
-          {
-            id: 'blimp',
-            tag: 'C',
-            label: 'Float a Giant Pastel SnoozeBrew Latte Balloon in the Sky!',
-            cost: 420,
-            desc: 'Pure whimsical spectacle — drift a colossal smiling coffee cup balloon over town!',
-            delta: { coins: -420, customers: 195, hearts: 0, stars: 2, revPerCust: 3.0 },
-            grade: 'mid',
-            reactionTitle: 'ICONIC SKY MOMENT! (Coin jar feels lighter!)',
-            reactionText: 'Every animal pointed at the sky and cheered! Not the thriftiest play, but SnoozeBrew is now pure legend!',
-            crowdQuotes: ['"LOOK IN THE SKY 🎈☕"', '"SnoozeBrew forever!!"', '"Cutest balloon ever!"'],
-            secret: 'Big whimsical stunts build unforgettable fame — they shine brightest when your budget is healthy and folks already love you!'
-          }
-        ]
-      }
+    const TASK_POOL = [
+      // --- DAY 1: AUDIENCE & FOCUS ---
+      [
+        {
+          day: 1,
+          variant: 'A',
+          shortBubble: 'Task 1: Who are we brewing for?',
+          icon: '🎯',
+          pillar: 'Audience & Focus',
+          proTerm: 'Target Market & Positioning',
+          prompt: 'SnoozeBrew just opened between Bunny Bistro and Bear Books! You have 1,000 Coins and fresh cozy cold brew. How should Bear Manager attract the very first wave of regulars?',
+          choices: [
+            {
+              id: 'd1a_discount_all',
+              label: 'Run a 50% Off Opening Week across every block in town',
+              cost: 180,
+              hint: '📣 Wide reach',
+              desc: 'Drop half-price coupons in every mailbox so the whole town tries SnoozeBrew at once.',
+              delta: { coins: -180, customers: 65, hearts: -1, stars: 0, revPerCust: 1.8 },
+              grade: 'bad',
+              reactionTitle: 'Busy bargain rush — then silence once prices returned.',
+              reactionText: 'Half-price coupons brought bargain-hunters from across town, but few matched our cozy vibe or came back at full price.',
+              crowdQuotes: ['"Only came for 50% off!"', '"Full price tomorrow? Pass."', '"Too crowded in here!"'],
+              secret: 'Broad discounts attract deal-hunters instead of true fans. Find a specific group who genuinely loves what makes you special first!'
+            },
+            {
+              id: 'd1a_niche_books',
+              label: 'Partner with Bear Books for cozy reader bookmark coupons',
+              cost: 160,
+              hint: '❤️ Trust focus',
+              desc: 'Tuck adorable latte bookmarks inside novels at Bear Books and local sketch clubs.',
+              delta: { coins: -160, customers: 145, hearts: 1, stars: 1, revPerCust: 2.8 },
+              grade: 'good',
+              reactionTitle: 'Bullseye! Bookworms & sleepy artists hopped right over!',
+              reactionText: 'Readers felt like SnoozeBrew was built specifically for their cozy afternoons — and immediately became loyal regulars!',
+              crowdQuotes: ['"Coffee + books = heaven 🧸"', '"Bringing Froggy & Fox!"', '"Coziest spot on the block!"'],
+              secret: 'Great marketing starts small and sharp. Win 100 people who LOVE your vibe before chasing 100,000 who barely care.'
+            },
+            {
+              id: 'd1a_commuters',
+              label: 'Target rush-hour commuters outside the big downtown chain',
+              cost: 130,
+              hint: '🪙 Budget saver',
+              desc: 'Hand out quick flyers at the train stop where everyone already buys morning coffee.',
+              delta: { coins: -130, customers: 90, hearts: 0, stars: 1, revPerCust: 2.4 },
+              grade: 'mid',
+              reactionTitle: 'They already buy coffee — just not your kind of coffee!',
+              reactionText: 'Rush-hour commuters wanted 20-second express cups, not a cozy sit-down café, and the giant chain kept most of them.',
+              crowdQuotes: ['"Cute, but my train leaves in 2m!"', '"I just grab express drip."', '"Maybe on a weekend?"'],
+              secret: 'Don\'t just target anyone who buys your category — target people who want the SPECIFIC experience you deliver best.'
+            }
+          ]
+        },
+        {
+          day: 1,
+          variant: 'B',
+          shortBubble: 'Task 1: Pick your launch crowd!',
+          icon: '🎯',
+          pillar: 'Audience & Focus',
+          proTerm: 'Target Market & Positioning',
+          prompt: 'Opening morning at SnoozeBrew! Your budget is 1,000 Coins. Bear Manager is deciding where to focus your first neighborhood welcome push.',
+          choices: [
+            {
+              id: 'd1b_everyone_samples',
+              label: 'Set up a giant "Free Coffee for Everyone" booth downtown',
+              cost: 190,
+              hint: '📣 Wide reach',
+              desc: 'Give out hundreds of free cups at the busy city plaza to get maximum awareness fast.',
+              delta: { coins: -190, customers: 60, hearts: -1, stars: 0, revPerCust: 1.9 },
+              grade: 'bad',
+              reactionTitle: 'Free cups vanished — almost nobody walked back to our street.',
+              reactionText: 'Passersby happily drank free cups, then forgot the café name five minutes later because it wasn\'t tailored to their routine.',
+              crowdQuotes: ['"Yay free stuff!"', '"Wait where is this shop?"', '"Back to work!"'],
+              secret: 'Chasing everyone with freebies burns cash fast. Focused outreach to nearby neighbors who actually fit your café builds real repeat visits.'
+            },
+            {
+              id: 'd1b_study_club',
+              label: 'Invite sleepy college students & remote workers next door',
+              cost: 155,
+              hint: '❤️ Trust focus',
+              desc: 'Offer cozy outlets, gentle lo-fi vibes, and a "Morning Study Table" pass to nearby campuses.',
+              delta: { coins: -155, customers: 148, hearts: 1, stars: 1, revPerCust: 2.8 },
+              grade: 'good',
+              reactionTitle: 'Packed with happy notebooks, laptops, and warm lattes!',
+              reactionText: 'Students & freelancers instantly made SnoozeBrew their daily third place and raved about it in every group chat!',
+              crowdQuotes: ['"Best study café ever ☕"', '"Soft music + outlets = YES"', '"Coming back every morning!"'],
+              secret: 'A sharp niche gives people a clear reason to pick you over giant generic chains — and creates instant word of mouth.'
+            },
+            {
+              id: 'd1b_office_tower',
+              label: 'Drop menus in the corporate towers across the river',
+              cost: 120,
+              hint: '🪙 Budget saver',
+              desc: 'Save coins by leaving printed menus in huge office lobbies full of daily coffee drinkers.',
+              delta: { coins: -120, customers: 88, hearts: 0, stars: 1, revPerCust: 2.4 },
+              grade: 'mid',
+              reactionTitle: 'Too far away for a quick break!',
+              reactionText: 'A handful of curious folks strolled over at lunch, but most stayed loyal to the express lobby café right inside their building.',
+              crowdQuotes: ['"Looks cute, bit of a walk!"', '"Maybe next Friday?"', '"Our lobby has free drip."'],
+              secret: 'Convenience and fit matter just as much as product quality. Start with an audience that can easily say yes today.'
+            }
+          ]
+        }
+      ],
+
+      // --- DAY 2: THE HOOK (COPYWRITING & VALUE PROP) ---
+      [
+        {
+          day: 2,
+          variant: 'A',
+          shortBubble: 'Task 2: Paint our café chalkboard!',
+          icon: '🪧',
+          pillar: 'The Hook',
+          proTerm: 'Value Proposition & Copywriting',
+          prompt: 'Bunnies, frogs, and foxes are strolling past SnoozeBrew! You have 2 seconds to turn a glance into a smile and a visit. What headline do you paint on the front chalkboard?',
+          choices: [
+            {
+              id: 'd2a_craft_specs',
+              label: '"Single-Origin Washed Beans · 18-Hour Micro-Batch Roast"',
+              cost: 80,
+              hint: '☕ Craft details',
+              desc: 'Show off your authentic sourcing and careful brewing process so you sound artisanal.',
+              delta: { coins: -80, customers: 72, hearts: 0, stars: 0, revPerCust: 2.5 },
+              grade: 'mid',
+              signText: '18HR MICRO-ROAST',
+              reactionTitle: 'Sounds classy — but most neighbors kept walking.',
+              reactionText: 'Coffee buffs respected the craft, while Froggy and Kitty didn\'t immediately feel how it would brighten their afternoon.',
+              crowdQuotes: ['"Ooh fancy beans!"', '"Not sure what that tastes like."', '"Looks serious in there."'],
+              secret: 'Features describe how you MAKE it; benefits describe how the customer FEELS after buying. Lead with the benefit, then back it up with craft!'
+            },
+            {
+              id: 'd2a_benefit_hug',
+              label: '"Gentle Afternoon Energy — Zero Jitters, All Cozy"',
+              cost: 110,
+              hint: '❤️ Trust focus',
+              desc: 'Paint the exact calm, cozy feeling tired neighbors are craving — with a warm hand-lettered border.',
+              delta: { coins: -110, customers: 160, hearts: 2, stars: 0, revPerCust: 2.9 },
+              grade: 'good',
+              signText: 'WARM HUG BREW',
+              reactionTitle: 'Instant smiling line down the sidewalk!',
+              reactionText: 'Tired neighbors felt deeply understood and trusted SnoozeBrew right away. Pastel bunting flags unlocked!',
+              crowdQuotes: ['"Zero jitters?! Sign me up ☕"', '"I need that calm energy!"', '"Feels so welcoming!"'],
+              secret: 'Clear emotional benefits build instant trust. People don\'t buy a drink — they buy a better, happier afternoon!'
+            },
+            {
+              id: 'd2a_funny_snooze',
+              label: '"For Animals Who Hit Snooze 5 Times This Morning 🐾"',
+              cost: 65,
+              hint: '⭐ Buzz focus',
+              desc: 'Go playful and relatable so passersby laugh out loud and snap photos for friends.',
+              delta: { coins: -65, customers: 148, hearts: 0, stars: 2, revPerCust: 2.7 },
+              grade: 'good',
+              signText: '5x SNOOZE CLUB!',
+              reactionTitle: 'Everyone is snapping selfies with your chalkboard!',
+              reactionText: 'Fox, Bunny, and Chick giggled and shared photos across town — huge Buzz spike on a tiny budget!',
+              crowdQuotes: ['"Haha that\'s literally me 😂"', '"Sending this to group chat!"', '"5 snoozes = 1 latte!"'],
+              secret: 'Playful, relatable personality stops the scroll and earns free shares — just keep the link to what you sell crystal clear.'
+            }
+          ]
+        },
+        {
+          day: 2,
+          variant: 'B',
+          shortBubble: 'Task 2: Write our window banner!',
+          icon: '🪧',
+          pillar: 'The Hook',
+          proTerm: 'Value Proposition & Copywriting',
+          prompt: 'Morning sunshine is hitting SnoozeBrew\'s front window! Bear Manager wants a headline that makes busy passersby pause and step inside.',
+          choices: [
+            {
+              id: 'd2b_menu_list',
+              label: '"Espresso · Cortado · Cold Brew · Matcha · Pastries"',
+              cost: 70,
+              hint: '📋 Full menu',
+              desc: 'List all your popular drink types cleanly so everyone sees you have lots of options.',
+              delta: { coins: -70, customers: 75, hearts: 0, stars: 0, revPerCust: 2.5 },
+              grade: 'mid',
+              signText: 'COFFEE & PASTRY',
+              reactionTitle: 'Clear — but identical to every café in town.',
+              reactionText: 'Passersby knew you sold coffee, yet nothing stood out enough to break their walking autopilot.',
+              crowdQuotes: ['"Oh, another coffee shop."', '"Same list as down the street."', '"Looks nice though!"'],
+              secret: 'Listing categories informs people, but it doesn\'t spark desire. Say WHY your café makes their day better!'
+            },
+            {
+              id: 'd2b_cozy_promise',
+              label: '"Your Softest 15-Minute Escape in the Middle of a Busy Day"',
+              cost: 105,
+              hint: '❤️ Trust focus',
+              desc: 'Promise a calm little breather — warm mug, comfy chair, zero rush.',
+              delta: { coins: -105, customers: 158, hearts: 2, stars: 0, revPerCust: 2.9 },
+              grade: 'good',
+              signText: 'COZY 15M ESCAPE',
+              reactionTitle: 'Stressed neighbors sighed with relief and walked right in!',
+              reactionText: 'Selling the peaceful pause — not just caffeine — built deep emotional connection and strong Trust!',
+              crowdQuotes: ['"A 15-min escape sounds heavenly!"', '"My new happy place 💛"', '"So calming in here!"'],
+              secret: 'Strong positioning sells the outcome people secretly crave. When your headline matches their mood, selling feels effortless.'
+            },
+            {
+              id: 'd2b_meme_sign',
+              label: '"Warning: May Cause Unreasonable Levels of Productivity ✨"',
+              cost: 60,
+              hint: '⭐ Buzz focus',
+              desc: 'Put a cheeky, screenshot-worthy warning label on the window to spark grins and shares.',
+              delta: { coins: -60, customers: 146, hearts: 0, stars: 2, revPerCust: 2.7 },
+              grade: 'good',
+              signText: 'COZY PRODUCTIVITY',
+              reactionTitle: 'Laughs and photo flashes all morning!',
+              reactionText: 'Neighbors loved the witty hook and tagged SnoozeBrew all over town — big Buzz for low cost!',
+              crowdQuotes: ['"Need that warning label 😂"', '"Posting this immediately!"', '"Okay fine, take my coins!"'],
+              secret: 'Humor lowers people\'s guard and turns a storefront into shareable content. Attention is step one of every sale!'
+            }
+          ]
+        }
+      ],
+
+      // --- DAY 3: CHANNELS & WORD OF MOUTH ---
+      [
+        {
+          day: 3,
+          variant: 'A',
+          shortBubble: 'Task 3: Spread the street buzz!',
+          icon: '🌸',
+          pillar: 'Channels & Word of Mouth',
+          proTerm: 'Distribution & Earned Media',
+          prompt: 'SnoozeBrew smells incredible! Now Bear Manager asks: which channel should we invest in this week to bring the whole neighborhood over?',
+          choices: [
+            {
+              id: 'd3a_local_creators',
+              label: 'Host a cozy tasting morning for 15 local artists & booktubers',
+              cost: 170,
+              hint: '❤️ Trust focus',
+              desc: 'Invite beloved neighborhood creators with small loyal followings — zero script, honest love.',
+              delta: { coins: -170, customers: 188, hearts: 2, stars: 1, revPerCust: 3.0 },
+              grade: 'good',
+              triggerPetals: false,
+              reactionTitle: 'Heartfelt sketches & cozy vlogs bloomed everywhere!',
+              reactionText: 'Fans genuinely trust their favorite local creators, so waves of warm, excited visitors hopped straight over!',
+              crowdQuotes: ['"Bunny drew this café!! 🎨"', '"Came from Fox\'s cozy vlog!"', '"Even sweeter in real life!"'],
+              secret: 'Micro-creators with genuine trust often beat huge celebrities — their followers treat their recommendations like advice from a best friend.'
+            },
+            {
+              id: 'd3a_big_influencer',
+              label: 'Sponsor a viral city lifestyle influencer\'s morning reel',
+              cost: 320,
+              hint: '📣 Huge views',
+              desc: 'Pay for a sleek 10-second cameo from the city\'s most-followed trendsetter.',
+              delta: { coins: -320, customers: 105, hearts: -1, stars: 1, revPerCust: 2.5 },
+              grade: 'mid',
+              triggerPetals: false,
+              reactionTitle: 'Big view count — tiny slice actually visited.',
+              reactionText: 'Thousands watched the glossy clip, spotted the #ad vibe, and kept scrolling. High cost per real customer!',
+              crowdQuotes: ['"Whoa, big city star!"', '"Felt like a paid promo tbh."', '"Wait, which street is it?"'],
+              secret: 'Huge view counts ("vanity metrics") feel exciting, but sustainable growth depends on audience fit, trust, and customer acquisition cost.'
+            },
+            {
+              id: 'd3a_blossom_picnic',
+              label: 'Throw a Blossom Patio Sip & Sketch Picnic on the sidewalk',
+              cost: 215,
+              hint: '⭐ Buzz focus',
+              desc: 'Roll out cozy bistro tables, cherry blossoms, and free bear latte-art demos everyone will film!',
+              delta: { coins: -215, customers: 178, hearts: 0, stars: 2, revPerCust: 2.8 },
+              grade: 'good',
+              triggerPetals: true,
+              reactionTitle: 'MAGIC! The whole street turned into a shareable picnic!',
+              reactionText: 'Cherry blossoms fluttered overhead while animals filmed bear latte art — Buzz exploded across town!',
+              crowdQuotes: ['"BEST PATIO EVER 🌸"', '"Look at the bear latte art!"', '"Filming this for everyone!"'],
+              secret: 'Design moments remarkable enough that customers WANT to film and share them. Earned buzz compounds far beyond paid ads!'
+            }
+          ]
+        },
+        {
+          day: 3,
+          variant: 'B',
+          shortBubble: 'Task 3: Grow beyond our block!',
+          icon: '🌸',
+          pillar: 'Channels & Word of Mouth',
+          proTerm: 'Distribution & Earned Media',
+          prompt: 'Our immediate neighbors love SnoozeBrew, and Bear Manager wants to reach the next three neighborhoods. Which marketing channel do you pick?',
+          choices: [
+            {
+              id: 'd3b_shop_swap',
+              label: 'Co-host a "Book + Brew Walk" with Bear Books & Bunny Bistro',
+              cost: 155,
+              hint: '❤️ Trust focus',
+              desc: 'Team up with trusted neighbor shops so all three audiences cross-discover each other naturally.',
+              delta: { coins: -155, customers: 185, hearts: 2, stars: 1, revPerCust: 3.0 },
+              grade: 'good',
+              triggerPetals: false,
+              reactionTitle: 'Neighborhood teamwork multiplied everyone\'s foot traffic!',
+              reactionText: 'Bunny Bistro and Bear Books regulars already trusted those shops — so that trust transferred right to SnoozeBrew!',
+              crowdQuotes: ['"Love this street collab! 🐰🧸"', '"Got a stamp at all 3 shops!"', '"Best afternoon stroll!"'],
+              secret: 'Partnerships with complementary brands let you borrow warm trust cheaply instead of paying to reach cold strangers.'
+            },
+            {
+              id: 'd3b_radio_spot',
+              label: 'Buy a polished 30-second ad on Citywide Rush-Hour Radio',
+              cost: 310,
+              hint: '📣 Huge views',
+              desc: 'Broadcast SnoozeBrew\'s jingle to 50,000 drivers across the entire metro area.',
+              delta: { coins: -310, customers: 100, hearts: -1, stars: 1, revPerCust: 2.5 },
+              grade: 'mid',
+              triggerPetals: false,
+              reactionTitle: 'Catchy jingle — mostly heard by folks 10 miles away.',
+              reactionText: 'Drivers hummed along on the highway, then forgot the street name before they ever parked nearby.',
+              crowdQuotes: ['"Heard a cute jingle earlier!"', '"Too far from my commute."', '"What was the name again?"'],
+              secret: 'Reach without relevance leaks budget. Pick channels where your ideal nearby customers are already ready to act!'
+            },
+            {
+              id: 'd3b_latte_show',
+              label: 'Host a Live "Draw Your Pet in Foam" Sidewalk Pop-Up',
+              cost: 220,
+              hint: '⭐ Buzz focus',
+              desc: 'Bear Manager crafts custom bunny, frog & fox foam art live on the patio for cameras!',
+              delta: { coins: -220, customers: 178, hearts: 0, stars: 2, revPerCust: 2.8 },
+              grade: 'good',
+              triggerPetals: true,
+              reactionTitle: 'Phones out! Foam-art reels went mini-viral!',
+              reactionText: 'Every animal wanted a photo of their portrait in latte foam — skyrocketing Buzz across town!',
+              crowdQuotes: ['"OMG IT LOOKS LIKE ME 🐸☕"', '"Viral foam art!!"', '"Worth the trip!"'],
+              secret: 'Remarkable visual moments turn every customer into a mini megaphone. Build shareability right into the product experience!'
+            }
+          ]
+        }
+      ],
+
+      // --- DAY 4: PRICING PSYCHOLOGY ---
+      [
+        {
+          day: 4,
+          variant: 'A',
+          shortBubble: 'Task 4: Design the menu prices!',
+          icon: '🧁',
+          pillar: 'Pricing Psychology',
+          proTerm: 'Price Anchoring & Perceived Value',
+          prompt: 'Patio tables are filling up! Time to lock in your official pastel menu board prices. Remember: price shapes both profit AND how delicious people expect your coffee to be.',
+          choices: [
+            {
+              id: 'd4a_undercut',
+              label: 'Set an everyday "Neighborhood Low Price" of 2 Coins',
+              cost: 40,
+              hint: '🪙 Lowest price',
+              desc: 'Price below every café in town to make buying feel totally effortless! (Thin profit margin.)',
+              delta: { coins: -40, customers: 95, hearts: -1, stars: -1, revPerCust: 1.3 },
+              grade: 'bad',
+              reactionTitle: 'Wait — being cheapest made people doubt the quality!',
+              reactionText: 'Several neighbors wondered if the beans were stale, and thin margins left almost no profit to reinvest in the café.',
+              crowdQuotes: ['"Only 2 coins? Kinda sus..."', '"Are the beans fresh?"', '"Cheap, I guess."'],
+              secret: 'Price is a powerful signal of quality! Competing on cheapest price erodes perceived value and starves your business of cash to improve.'
+            },
+            {
+              id: 'd4a_tiers',
+              label: '3-Tier Menu: Mini (3) · ★ Cozy Bear Set (5) · Picnic Box (9)',
+              cost: 90,
+              hint: '💎 High margin',
+              desc: 'Highlight the middle "Cozy Bear Set" (latte + warm pastry) with a cute star badge.',
+              delta: { coins: -90, customers: 195, hearts: 1, stars: 0, revPerCust: 3.9 },
+              grade: 'good',
+              reactionTitle: '72% of guests happily picked the ★ Cozy Bear Set!',
+              reactionText: 'Anchored next to the 9-coin Picnic Box, the 5-coin Cozy Bear Set felt like an awesome value — boosting Trust AND profit!',
+              crowdQuotes: ['"One Cozy Bear Set please! 🥐"', '"Such a fair bundle ⭐"', '"Latte + pastry = perfection!"'],
+              secret: 'People judge price by comparison ("anchoring"). Present 3 clear tiers and most shoppers naturally gravitate to the profitable middle!'
+            },
+            {
+              id: 'd4a_seasonal_drop',
+              label: 'Limited Blossom Honey Latte (6 Coins · 200 Cups Today)',
+              cost: 130,
+              hint: '⭐ Buzz focus',
+              desc: 'Launch a seasonal honey-blossom cup with a charming hand-chalked countdown.',
+              delta: { coins: -130, customers: 175, hearts: 0, stars: 2, revPerCust: 4.2 },
+              grade: 'good',
+              reactionTitle: 'SOLD OUT before 3pm! Cozy urgency worked!',
+              reactionText: 'Neighbors who usually say "I\'ll visit someday" hurried over today so they wouldn\'t miss out — huge Buzz!',
+              crowdQuotes: ['"Got cup #184!! 🍯"', '"Only 10 left? Running!"', '"Best seasonal drop!"'],
+              secret: 'Honest scarcity turns "maybe later" (which usually means never) into "I\'m grabbing one right now!"'
+            }
+          ]
+        },
+        {
+          day: 4,
+          variant: 'B',
+          shortBubble: 'Task 4: Price our pastry pairings!',
+          icon: '🧁',
+          pillar: 'Pricing Psychology',
+          proTerm: 'Price Anchoring & Perceived Value',
+          prompt: 'Bear Manager just baked fresh honey croissants to pair with our lattes! How should we price the new pastry + coffee menu?',
+          choices: [
+            {
+              id: 'd4b_flat_cheap',
+              label: 'Sell coffee + croissant together for a flat 2 Coins',
+              cost: 35,
+              hint: '🪙 Lowest price',
+              desc: 'Keep it ultra-cheap so every passerby feels like it\'s a steal — even if you barely break even.',
+              delta: { coins: -35, customers: 92, hearts: -1, stars: -1, revPerCust: 1.3 },
+              grade: 'bad',
+              reactionTitle: 'Tiny margins and raised eyebrows!',
+              reactionText: 'A few animals assumed the pastries were day-old leftovers, and baking costs ate almost every coin you earned.',
+              crowdQuotes: ['"2 coins for both? Day-old?"', '"Can\'t be real butter..."', '"Cheap snack though."'],
+              secret: 'Underpricing hurts twice: customers question your quality, and razor-thin margins leave zero room to delight them.'
+            },
+            {
+              id: 'd4b_bundle_tiers',
+              label: 'Coffee (3) · ★ Morning Pair (5) · Share Basket for Two (9)',
+              cost: 85,
+              hint: '💎 High margin',
+              desc: 'Make the 5-coin Morning Pair look clearly smarter than buying items separately.',
+              delta: { coins: -85, customers: 196, hearts: 1, stars: 0, revPerCust: 3.9 },
+              grade: 'good',
+              reactionTitle: 'Almost every visitor upgraded to the ★ Morning Pair!',
+              reactionText: 'Bundling increased average order size effortlessly while feeling genuinely generous to guests!',
+              crowdQuotes: ['"Can\'t say no to the Pair! 🥐"', '"Great value for 5 coins!"', '"Love a good bundle ⭐"'],
+              secret: 'Smart bundling lifts how much each customer spends while making them feel like they got a clever deal.'
+            },
+            {
+              id: 'd4b_golden_batch',
+              label: 'Small-Batch "Golden Hour Croissant" (6 Coins · 150 Baked)',
+              cost: 125,
+              hint: '⭐ Buzz focus',
+              desc: 'Bake one warm, fragrant batch at 2pm sharp with a little bell chime when trays come out.',
+              delta: { coins: -125, customers: 174, hearts: 0, stars: 2, revPerCust: 4.2 },
+              grade: 'good',
+              reactionTitle: 'A joyful 2pm bell crowd formed down the block!',
+              reactionText: 'Turning scarcity into a daily ritual created electric Buzz and premium margins!',
+              crowdQuotes: ['"Hear the 2pm bell?! 🔔"', '"Warm out of the oven!!"', '"Worth every coin!"'],
+              secret: 'Ritual + honest limited batches turn an ordinary product into an event people plan their day around.'
+            }
+          ]
+        }
+      ],
+
+      // --- DAY 5: TRUST & SOCIAL PROOF ---
+      [
+        {
+          day: 5,
+          variant: 'A',
+          shortBubble: 'Task 5: Uh oh — A Grumpy Review!',
+          icon: '🌧️',
+          pillar: 'Trust & Proof',
+          proTerm: 'Social Proof, Transparency & Risk Reversal',
+          prompt: 'Uh oh! A grumpy little Raincloud Critic posted a harsh 1-star review: "The line took 10 minutes AND this café is probably all cute looks, no taste!" Everyone on the street is watching Bear Manager.',
+          choices: [
+            {
+              id: 'd5a_quiet_remove',
+              label: 'Quietly remove the 1-star post & send a private coupon DM',
+              cost: 50,
+              hint: '🪙 Quick tidy-up',
+              desc: 'Keep the public page spotless and handle the grumpy customer privately out of sight.',
+              delta: { coins: -50, customers: 40, hearts: -2, stars: -1, revPerCust: 2.5 },
+              grade: 'bad',
+              criticOutcome: 'grumpy',
+              reactionTitle: 'Neighbors noticed the deleted review right away!',
+              reactionText: 'Erasing a real complaint made even loyal animals wonder what else SnoozeBrew might be hiding. Trust dropped sharply.',
+              crowdQuotes: ['"Hey, they deleted a review!"', '"Only 5-star reviews feels fake..."', '"Lost a bit of trust."'],
+              secret: 'Deleting honest criticism backfires fast. Customers forgive a 10-minute wait in seconds — they rarely forgive feeling misled.'
+            },
+            {
+              id: 'd5a_cookies_delight',
+              label: 'Reply warmly in public + hand out warm mini-cookies in line!',
+              cost: 140,
+              hint: '❤️ Trust focus',
+              desc: 'Thank the critic kindly, own the busy rush, and surprise waiting neighbors with fresh mini-cookies.',
+              delta: { coins: -140, customers: 205, hearts: 2, stars: 1, revPerCust: 3.2 },
+              grade: 'good',
+              criticOutcome: 'sunny',
+              reactionTitle: 'The grumpy cloud turned into a sunny smiling regular!',
+              reactionText: 'Everyone adored Bear Manager\'s warmth and honesty — and waiting in line with warm cookies felt like a block party!',
+              crowdQuotes: ['"FREE MINI-COOKIES?! 🍪💛"', '"Sweetest manager ever!"', '"Class act response!"'],
+              secret: 'Radical honesty + unexpected delight converts skeptics into your loudest advocates. How you handle hiccups defines your brand.'
+            },
+            {
+              id: 'd5a_proof_guarantee',
+              label: 'Pin real neighbor review doodles + a "Love It or Free" promise',
+              cost: 80,
+              hint: '🪙 Budget saver',
+              desc: 'Let 50 real customer notes speak for the taste and promise a free remake or refund on every cup.',
+              delta: { coins: -80, customers: 215, hearts: 1, stars: 1, revPerCust: 3.2 },
+              grade: 'good',
+              criticOutcome: 'sunny',
+              reactionTitle: 'Doubt melted! Shy first-timers stepped right inside!',
+              reactionText: 'Reading honest neighbor notes — with zero financial risk — made trying SnoozeBrew effortless while saving coins!',
+              crowdQuotes: ['"Love it or free? I\'m in!"', '"Look at Froggy\'s 5⭐ note!"', '"Zero risk, all cozy!"'],
+              secret: 'Shoppers trust OTHER customers ("social proof") far more than brands bragging, and guarantees erase the fear of trying.'
+            }
+          ]
+        },
+        {
+          day: 5,
+          variant: 'B',
+          shortBubble: 'Task 5: Oat milk ran out mid-rush!',
+          icon: '🌧️',
+          pillar: 'Trust & Proof',
+          proTerm: 'Social Proof, Transparency & Risk Reversal',
+          prompt: 'Mid-morning surprise! Our oat milk delivery arrived late, and a grumpy Raincloud Critic muttered outside: "Sold out already? Clearly they aren\'t ready for real customers!" How do you respond?',
+          choices: [
+            {
+              id: 'd5b_stay_silent',
+              label: 'Swap milk silently & avoid mentioning the late truck',
+              cost: 45,
+              hint: '🪙 Quick fix',
+              desc: 'Keep the line moving without making a fuss or putting up an embarrassing sign.',
+              delta: { coins: -45, customers: 38, hearts: -2, stars: -1, revPerCust: 2.5 },
+              grade: 'bad',
+              criticOutcome: 'grumpy',
+              reactionTitle: 'Guests immediately tasted the difference and felt tricked!',
+              reactionText: 'Being secretive turned a tiny supply hiccup into a major Trust problem across the whole street.',
+              crowdQuotes: ['"Wait this isn\'t oat milk!"', '"Just tell us upfront!"', '"Not cool, SnoozeBrew."'],
+              secret: 'Surprising customers in a bad way destroys trust. Transparency upfront shows respect and keeps people on your side.'
+            },
+            {
+              id: 'd5b_honest_treats',
+              label: 'Put up a funny "Oat Truck Stuck in Traffic!" sign + free cinnamon twists',
+              cost: 135,
+              hint: '❤️ Trust focus',
+              desc: 'Own the delay with humor, offer almond/regular free upgrades, and share warm cinnamon twists.',
+              delta: { coins: -135, customers: 202, hearts: 2, stars: 1, revPerCust: 3.2 },
+              grade: 'good',
+              criticOutcome: 'sunny',
+              reactionTitle: 'Laughs in line — and the critic became a loyal fan!',
+              reactionText: 'Neighbors respected the upfront honesty and raved about the surprise cinnamon twists. Trust soared!',
+              crowdQuotes: ['"Haha honest sign + free twist!"', '"Love how real they are 💛"', '"Best café crew!"'],
+              secret: 'Owning small slip-ups with warmth and a small delight often earns MORE trust than if nothing had gone wrong at all.'
+            },
+            {
+              id: 'd5b_taste_guarantee',
+              label: 'Share live neighbor taste-test notes + "First Sip Guarantee"',
+              cost: 75,
+              hint: '🪙 Budget saver',
+              desc: 'Post honest regular reviews of your other signature drinks and promise a free remake if they don\'t love it.',
+              delta: { coins: -75, customers: 212, hearts: 1, stars: 1, revPerCust: 3.2 },
+              grade: 'good',
+              criticOutcome: 'sunny',
+              reactionTitle: 'Guests happily tried new favorites with zero hesitation!',
+              reactionText: 'Seeing real recommendations from neighbors — backed by zero risk — kept sales humming while protecting your budget!',
+              crowdQuotes: ['"Bunny recommended honey cold brew!"', '"Free remake promise = instant yes!"', '"New favorite drink!"'],
+              secret: 'Social proof + risk reversal turn hesitant browsers into confident buyers without needing expensive giveaways.'
+            }
+          ]
+        }
+      ],
+
+      // --- DAY 6: COMPOUNDING GROWTH ---
+      [
+        {
+          day: 6,
+          variant: 'A',
+          shortBubble: 'Task 6: Final Street Festival Push!',
+          icon: '🎀',
+          pillar: 'Compounding Growth',
+          proTerm: 'Referrals, Retention & Loyalty Loops',
+          prompt: 'Final sunny afternoon of Launch Week! SnoozeBrew is sparkling between Bunny Bistro and Bear Books. Pick one last growth move to finish strong!',
+          choices: [
+            {
+              id: 'd6a_referral',
+              label: 'Launch "Bring a Bestie: Both Get Free Bear Latte Art + Pastry!"',
+              cost: 130,
+              hint: '❤️ Trust focus',
+              desc: 'Reward happy regulars every time they introduce a friend to SnoozeBrew.',
+              delta: { coins: -130, customers: 255, hearts: 2, stars: 1, revPerCust: 3.1 },
+              grade: 'good',
+              triggerBalloon: false,
+              reactionTitle: 'UNSTOPPABLE! Besties bringing whole friend groups!',
+              reactionText: 'Every smiling regular brought two pals! Compounding referrals packed the cozy sidewalk with warm fans!',
+              crowdQuotes: ['"Brought my bestie Bunny! 🐰"', '"Matching bear lattes!!"', '"We\'re regulars forever!"'],
+              secret: 'Your happiest existing customers are the strongest, cheapest growth engine on Earth. Make sharing feel like a gift for both friends!'
+            },
+            {
+              id: 'd6a_postcards',
+              label: 'Send Warm Pastel Postcards to Past Visitors Who Haven\'t Returned',
+              cost: 90,
+              hint: '🪙 Budget saver',
+              desc: 'Gently invite earlier window-shoppers & one-time guests back for today\'s finale.',
+              delta: { coins: -90, customers: 230, hearts: 1, stars: 1, revPerCust: 3.5 },
+              grade: 'good',
+              triggerBalloon: false,
+              reactionTitle: 'High-profit goldmine! They just needed one warm nudge!',
+              reactionText: 'Dozens of animals who meant to return smiled at the postcard and strolled straight back in — huge net profit!',
+              crowdQuotes: ['"Aww loved the postcard 💌"', '"Almost forgot to visit again!"', '"So glad I came back!"'],
+              secret: 'Retention beats constantly chasing strangers. Following up with warm people who already like you delivers the highest ROI!'
+            },
+            {
+              id: 'd6a_balloon',
+              label: 'Float a Giant Pastel SnoozeBrew Latte Balloon Over Town!',
+              cost: 340,
+              hint: '⭐ Buzz focus',
+              desc: 'Pure whimsical spectacle — drift a colossal smiling coffee cup balloon across the sky!',
+              delta: { coins: -340, customers: 155, hearts: 0, stars: 2, revPerCust: 2.9 },
+              grade: 'mid',
+              triggerBalloon: true,
+              reactionTitle: 'ICONIC SKY MOMENT! (Coin jar feels lighter!)',
+              reactionText: 'Every animal pointed up and cheered! Pricey per cup, yet SnoozeBrew unlocked legendary sky-balloon fame!',
+              crowdQuotes: ['"LOOK IN THE SKY 🎈☕"', '"SnoozeBrew forever!!"', '"Cutest balloon ever!"'],
+              secret: 'Big brand stunts create unforgettable fame, but they work best as a cherry on top once your trust and repeat customers are already thriving!'
+            }
+          ]
+        },
+        {
+          day: 6,
+          variant: 'B',
+          shortBubble: 'Task 6: Keep the momentum rolling!',
+          icon: '🎀',
+          pillar: 'Compounding Growth',
+          proTerm: 'Referrals, Retention & Loyalty Loops',
+          prompt: 'Day 6 finale! Bear Manager wants to make sure SnoozeBrew doesn\'t just have one great week — it becomes a forever neighborhood favorite. What\'s your final play?',
+          choices: [
+            {
+              id: 'd6b_stamp_club',
+              label: 'Launch a "Bestie Stamp Card" (Share 1, Earn a Free Cozy Set!)',
+              cost: 125,
+              hint: '❤️ Trust focus',
+              desc: 'Give regulars a cute tear-off invite card for a friend that rewards both of them.',
+              delta: { coins: -125, customers: 250, hearts: 2, stars: 1, revPerCust: 3.1 },
+              grade: 'good',
+              triggerBalloon: false,
+              reactionTitle: 'Stamp cards flew across every guild and book club!',
+              reactionText: 'Regulars felt proud sharing SnoozeBrew with friends, creating a self-fueling growth loop!',
+              crowdQuotes: ['"Here, take my invite card! 🎟️"', '"Two stamps closer to free!"', '"Best loyalty club!"'],
+              secret: 'A great referral loop turns one delighted customer into two, then four — growing your brand without inflating ad spend.'
+            },
+            {
+              id: 'd6b_vip_notes',
+              label: 'Text / Owl-Note Early Visitors a "Secret Menu" Preview',
+              cost: 85,
+              hint: '🪙 Budget saver',
+              desc: 'Invite folks who visited on Days 1–3 back for an exclusive cozy honey-spice secret drink.',
+              delta: { coins: -85, customers: 225, hearts: 1, stars: 1, revPerCust: 3.5 },
+              grade: 'good',
+              triggerBalloon: false,
+              reactionTitle: 'Early fans felt like VIPs and rushed right back!',
+              reactionText: 'Super low cost, sky-high margins, and tons of smiling repeat faces filling every chair!',
+              crowdQuotes: ['"Secret menu?! Count me in 🤫"', '"Feels so special!"', '"My new weekly ritual!"'],
+              secret: 'Making past buyers feel like insiders turns one-time tryers into lifelong repeat customers for pennies.'
+            },
+            {
+              id: 'd6b_balloon',
+              label: 'Launch a Giant Pastel SnoozeBrew Hot-Air Cup Over the Street!',
+              cost: 340,
+              hint: '⭐ Buzz focus',
+              desc: 'Go all-out on spectacle and float a giant smiling SnoozeBrew balloon above the café!',
+              delta: { coins: -340, customers: 155, hearts: 0, stars: 2, revPerCust: 2.9 },
+              grade: 'mid',
+              triggerBalloon: true,
+              reactionTitle: 'THE WHOLE SKY IS SMILING! (Big splurge!)',
+              reactionText: 'Huge Buzz and a magical festival vibe overhead — even if it took a big chunk out of your coin jar!',
+              crowdQuotes: ['"BEST SKY BALLOON EVER 🎈"', '"SnoozeBrew is famous!!"', '"Taking 100 photos!"'],
+              secret: 'Showstopping stunts build massive awareness, but pair them with strong retention so new fans stick around!'
+            }
+          ]
+        }
+      ]
     ];
+
+    function shuffleArray(items) {
+      const arr = items.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function buildRunTasks() {
+      const displayTags = ['A', 'B', 'C'];
+      return TASK_POOL.map((dayVariants) => {
+        const chosen = dayVariants[Math.floor(Math.random() * dayVariants.length)];
+        const shuffledChoices = shuffleArray(chosen.choices).map((choice, idx) => ({
+          ...choice,
+          tag: displayTags[idx]
+        }));
+        return {
+          ...chosen,
+          choices: shuffledChoices
+        };
+      });
+    }
 
     // =========================================================
     // GAME STATE & LIVE KAWAII STREET WORLD
@@ -426,13 +770,14 @@
     let state = {
       mode: 'title', // 'title' | 'play' | 'summary'
       showMenuOverlay: false,
+      runTasks: buildRunTasks(),
       taskIndex: 0,
       taskOpen: false,
       resultData: null,
       coins: 1000,
       customers: 0,
       hearts: 3, // 1..5 Trust
-      stars: 2,  // 1..5 Hype
+      stars: 2,  // 1..5 Buzz
       totalRev: 0,
       shopLevel: 0,
       signText: 'SNOOZEBREW',
@@ -505,7 +850,7 @@
       }
     }
 
-    function spawnPopup(x, y, text, color = '#4F9D69') {
+    function spawnPopup(x, y, text, color = '#1E633A') {
       scene.popups.push({ x, y, text, color, life: 78 });
     }
 
@@ -517,10 +862,12 @@
     // GAME ACTIONS
     // =========================================================
     function startPlay() {
+      markUserInteraction();
       SFX.win();
       state = {
         mode: 'play',
         showMenuOverlay: false,
+        runTasks: buildRunTasks(),
         taskIndex: 0,
         taskOpen: false,
         resultData: null,
@@ -551,14 +898,16 @@
     }
 
     function openTaskBubble() {
-      if (state.mode !== 'play' || state.resultData || state.taskIndex >= TASKS.length) return;
+      if (state.mode !== 'play' || state.resultData || state.taskIndex >= state.runTasks.length) return;
+      markUserInteraction();
       SFX.click();
       state.taskOpen = true;
       renderUI();
     }
 
     function chooseAnswer(choiceId) {
-      const task = TASKS[state.taskIndex];
+      markUserInteraction();
+      const task = state.runTasks[state.taskIndex];
       const choice = task.choices.find(c => c.id === choiceId);
       if (!choice) return;
 
@@ -587,21 +936,21 @@
         spawnSparkles(scene.manager.x, scene.manager.y - 36, '#8AC4E8', 16, 2.4);
       }
 
-      spawnPopup(scene.manager.x, scene.manager.y - 52, `+${earnedCust} Fans!`, '#2E7D4F');
-      spawnPopup(430, 226, `${coinDelta >= 0 ? '+' : ''}${coinDelta} Coins`, coinDelta >= 0 ? '#D97706' : '#E11D48');
+      spawnPopup(scene.manager.x, scene.manager.y - 52, `+${earnedCust} Fans!`, '#1E633A');
+      spawnPopup(430, 226, `${coinDelta >= 0 ? '+' : ''}${coinDelta} Coins`, coinDelta >= 0 ? '#8F4F0C' : '#9C2F4D');
 
       if (task.day === 2) {
-        state.signText = choice.id === 'funny' ? '7x SNOOZE CLUB!' : choice.id === 'benefit' ? 'WARM HUG BREW' : 'ARABICA pH 5.1';
+        if (choice.signText) state.signText = choice.signText;
         state.hasBunting = choice.grade === 'good';
       }
       if (task.day === 3) {
         state.hasPatio = true;
-        if (choice.id === 'stunt') state.hasPetals = true;
+        if (choice.triggerPetals) state.hasPetals = true;
       }
       if (task.day === 5) {
-        state.criticMood = choice.id === 'hide' ? 'grumpy' : 'sunny';
+        state.criticMood = choice.criticOutcome || (choice.grade === 'bad' ? 'grumpy' : 'sunny');
       }
-      if (task.day === 6 && choice.id === 'blimp') {
+      if (task.day === 6 && choice.triggerBalloon) {
         state.hasBalloon = true;
       }
 
@@ -631,6 +980,7 @@
     }
 
     function nextTask() {
+      markUserInteraction();
       SFX.click();
       state.resultData = null;
       state.taskIndex += 1;
@@ -638,9 +988,11 @@
         state.criticMood = 'grumpy';
         SFX.oops();
       }
-      if (state.taskIndex >= TASKS.length) {
-        SFX.win();
-        state.hasPetals = true;
+      if (state.taskIndex >= state.runTasks.length) {
+        const arch = getArchetype();
+        if (arch.tier === 'struggled') SFX.oops();
+        else SFX.win();
+        state.hasPetals = arch.tier !== 'struggled';
         state.mode = 'summary';
       } else {
         setTimeout(() => SFX.pop(), 220);
@@ -649,12 +1001,14 @@
     }
 
     function toggleMenu() {
+      markUserInteraction();
       SFX.click();
       state.showMenuOverlay = !state.showMenuOverlay;
       renderUI();
     }
 
     function backToTitle() {
+      markUserInteraction();
       SFX.click();
       state.mode = 'title';
       state.showMenuOverlay = false;
@@ -664,12 +1018,14 @@
     }
 
     function toggleSound() {
+      markUserInteraction();
       soundOn = !soundOn;
+      if (soundOn) SFX.click();
       renderUI();
     }
 
     // =========================================================
-    // STORYBOOK KAWAII CANVAS ART (INSPIRED BY BOTH IMAGES!)
+    // STORYBOOK KAWAII CANVAS ART
     // =========================================================
     function rrect(ctx, x, y, w, h, r) {
       ctx.beginPath();
@@ -686,7 +1042,6 @@
     }
 
     function drawSkyAndCity(ctx) {
-      // Mint-aqua sunlit pastel sky (Image 2!)
       const g = ctx.createLinearGradient(0, 0, 0, 340);
       g.addColorStop(0, '#D4F7F0');
       g.addColorStop(0.65, '#E9FCF8');
@@ -694,7 +1049,6 @@
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
 
-      // Soft distant pastel city silhouettes
       ctx.fillStyle = '#C5EFE8';
       const towers = [
         [20, 70, 56, 200], [92, 42, 68, 220], [185, 95, 58, 180],
@@ -703,7 +1057,6 @@
       ];
       towers.forEach(([x, y, w, h]) => ctx.fillRect(x, y, w, h));
 
-      // Fluffy cream clouds
       ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
       scene.clouds.forEach((c) => {
         ctx.beginPath();
@@ -713,7 +1066,6 @@
         ctx.fill();
       });
 
-      // Distant pastel background bushes
       ctx.fillStyle = '#B7E7D5';
       for (let x = 20; x < W; x += 72) {
         ctx.beginPath();
@@ -751,7 +1103,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Inner warm glass
       ctx.fillStyle = glassColor;
       ctx.beginPath();
       ctx.arc(x + w / 2, y + w / 2 + 2, w / 2 - 4, Math.PI, 0);
@@ -761,7 +1112,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Crossbar
       ctx.beginPath();
       ctx.moveTo(x + w / 2, y + 4);
       ctx.lineTo(x + w / 2, y + h - 4);
@@ -771,23 +1121,19 @@
     }
 
     function drawLeftShopBunnyBistro(ctx) {
-      // Dusty rose-blush building inspired by Image 2 left + Image 1 Bunny Bistro!
       const x = 44, y = 112, w = 204, h = 224;
       ctx.strokeStyle = INK;
       ctx.lineWidth = 2.4;
 
-      // Main dusty rose facade
       ctx.fillStyle = '#E6B8C3';
       rrect(ctx, x, y, w, h, 4);
       ctx.fill();
       ctx.stroke();
 
-      // Cream roof cornice
       ctx.fillStyle = '#FFF5EB';
       ctx.fillRect(x - 6, y - 10, w + 12, 16);
       ctx.strokeRect(x - 6, y - 10, w + 12, 16);
 
-      // Upstairs windows with cute flower boxes
       [x + 22, x + 84, x + 146].forEach((wx) => {
         ctx.fillStyle = '#FFF7EA';
         ctx.fillRect(wx, y + 24, 34, 42);
@@ -795,7 +1141,6 @@
         ctx.fillStyle = '#BCE0EE';
         ctx.fillRect(wx + 4, y + 28, 26, 34);
         ctx.strokeRect(wx + 4, y + 28, 26, 34);
-        // Flower box
         ctx.fillStyle = '#73B87E';
         ctx.fillRect(wx - 2, y + 63, 38, 8);
         ctx.strokeRect(wx - 2, y + 63, 38, 8);
@@ -807,7 +1152,6 @@
         ctx.fill();
       });
 
-      // Forest-sage Bunny Bistro sign strip
       ctx.fillStyle = '#4F9469';
       ctx.fillRect(x + 8, y + 88, w - 16, 26);
       ctx.strokeRect(x + 8, y + 88, w - 16, 26);
@@ -815,17 +1159,14 @@
       ctx.font = 'bold 12px ui-rounded, system-ui, sans-serif';
       ctx.fillText('🐰 BUNNY BISTRO', x + 44, y + 106);
 
-      // Striped Sage & Cream Awning
       drawStripedAwning(ctx, x + 6, y + 114, w - 12, 26, 8, '#66AD7E', '#FFF8EC');
 
-      // Warm cozy shopfront windows & door
       ctx.fillStyle = '#FFF5DE';
       ctx.fillRect(x + 14, y + 140, w - 28, 96);
       ctx.strokeRect(x + 14, y + 140, w - 28, 96);
       ctx.fillStyle = '#FFE9B5';
       ctx.fillRect(x + 22, y + 150, 74, 62);
       ctx.strokeRect(x + 22, y + 150, 74, 62);
-      // Door
       ctx.fillStyle = '#66AD7E';
       ctx.fillRect(x + 108, y + 152, 46, 84);
       ctx.strokeRect(x + 108, y + 152, 46, 84);
@@ -833,7 +1174,6 @@
       ctx.fillRect(x + 114, y + 159, 34, 42);
       ctx.strokeRect(x + 114, y + 159, 34, 42);
 
-      // Cute Cream Fire Hydrant (Image 2 nod!)
       ctx.fillStyle = '#F7D08A';
       rrect(ctx, x + 178, y + 206, 14, 28, 4);
       ctx.fill();
@@ -845,19 +1185,16 @@
     }
 
     function drawRightShopBearBooks(ctx) {
-      // Charming sky-blue Bear Books + pastel blue dome building (Image 1 & 2 mashup!)
       const x = 616, y = 128, w = 200, h = 208;
       ctx.strokeStyle = INK;
       ctx.lineWidth = 2.4;
 
-      // Pastel Blue Dome Roof (Image 2 right building!)
       ctx.fillStyle = '#8CC4E8';
       ctx.beginPath();
       ctx.arc(x + w / 2, y + 4, 72, Math.PI, 0);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-      // Dome vertical ribs & spire
       ctx.beginPath();
       ctx.moveTo(x + w / 2, y - 82);
       ctx.lineTo(x + w / 2, y + 4);
@@ -868,19 +1205,16 @@
       ctx.fill();
       ctx.stroke();
 
-      // Upper warm peach story
       ctx.fillStyle = '#F2CFC0';
       ctx.fillRect(x, y, w, 92);
       ctx.strokeRect(x, y, w, 92);
       drawArchedWindow(ctx, x + 36, y + 20, 44, 54, '#FFF8EE', '#D7EFF7');
       drawArchedWindow(ctx, x + 118, y + 20, 44, 54, '#FFF8EE', '#D7EFF7');
 
-      // Sky-Blue "BEAR BOOKS" ground floor (Image 1!)
       ctx.fillStyle = '#67A8D6';
       ctx.fillRect(x - 4, y + 92, w + 8, 116);
       ctx.strokeRect(x - 4, y + 92, w + 8, 116);
 
-      // Leafy flower garland along the top of Bear Books!
       ctx.fillStyle = '#63B079';
       for (let gx = x; gx <= x + w; gx += 18) {
         ctx.beginPath();
@@ -895,17 +1229,14 @@
         ctx.fill();
       }
 
-      // Sign text
       ctx.fillStyle = '#FFFDF7';
       ctx.font = 'bold 13px ui-rounded, system-ui, sans-serif';
       ctx.fillText('🧸 BEAR BOOKS', x + 52, y + 116);
 
-      // Colorful bookshop windows & cozy door
       [x + 12, x + 132].forEach((bx) => {
         ctx.fillStyle = '#FFF3CE';
         ctx.fillRect(bx, y + 128, 56, 62);
         ctx.strokeRect(bx, y + 128, 56, 62);
-        // Tiny colorful books on shelves!
         const bCols = ['#F48498', '#FFE074', '#85C88A', '#90C4EA', '#C49BE8'];
         for (let r = 0; r < 2; r++) {
           for (let i = 0; i < 6; i++) {
@@ -914,7 +1245,6 @@
           }
         }
       });
-      // Center bookshop door
       ctx.fillStyle = '#4B89B5';
       ctx.fillRect(x + 76, y + 128, 48, 80);
       ctx.strokeRect(x + 76, y + 128, 48, 80);
@@ -924,15 +1254,12 @@
     }
 
     function drawCenterSnoozeBrewCafe(ctx) {
-      // Centerpiece Café inspired directly by Image 2's sunny cream café + Giant Rooftop Latte Cup!
       const x = 312, y = 138, w = 236, h = 198;
       ctx.strokeStyle = INK;
       ctx.lineWidth = 2.4;
 
-      // GIANT ROOFTOP STEAMING LATTE CUP (exact star feature from Image 2!)
       const cupX = x + w / 2 + 24;
       const cupY = y - 16;
-      // Gentle rising steam puffs
       const st = scene.tick * 0.04;
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
       ctx.lineWidth = 3.5;
@@ -950,7 +1277,6 @@
 
       ctx.strokeStyle = INK;
       ctx.lineWidth = 2.4;
-      // Cup Handle
       ctx.fillStyle = '#FFFBF5';
       ctx.beginPath();
       ctx.arc(cupX + 34, cupY - 12, 13, -Math.PI / 2, Math.PI / 2);
@@ -959,7 +1285,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Cup Bowl
       ctx.fillStyle = '#FFFDF9';
       ctx.beginPath();
       ctx.moveTo(cupX - 36, cupY - 26);
@@ -968,13 +1293,11 @@
       ctx.fill();
       ctx.stroke();
 
-      // Coffee surface + cute heart latte art!
       ctx.fillStyle = '#B87A56';
       ctx.beginPath();
       ctx.ellipse(cupX, cupY - 26, 36, 11, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
-      // Cream latte heart!
       ctx.fillStyle = '#FFF8EE';
       ctx.beginPath();
       ctx.arc(cupX - 4, cupY - 27, 4.5, 0, Math.PI * 2);
@@ -984,27 +1307,22 @@
       ctx.lineTo(cupX + 8.5, cupY - 26);
       ctx.fill();
 
-      // Rooftop wooden railing
       ctx.fillStyle = '#E09A73';
       ctx.fillRect(x - 6, y - 6, w + 12, 12);
       ctx.strokeRect(x - 6, y - 6, w + 12, 12);
 
-      // Main Honey-Cream Café Facade
       ctx.fillStyle = state.shopLevel >= 3 ? '#FFF7E8' : '#F8E0BC';
       ctx.fillRect(x, y + 6, w, h - 6);
       ctx.strokeRect(x, y + 6, w, h - 6);
 
-      // Subtle warm brick speckles
       ctx.fillStyle = '#ECCBA0';
       [[20, 24], [190, 26], [30, 74], [202, 70], [18, 124]].forEach(([bx, by]) => {
         ctx.fillRect(x + bx, y + by, 14, 6);
       });
 
-      // Upstairs Arched Windows
       drawArchedWindow(ctx, x + 36, y + 20, 48, 52, '#F7B7A3', '#FFF5D1');
       drawArchedWindow(ctx, x + 152, y + 20, 48, 52, '#F7B7A3', '#FFF5D1');
 
-      // Cute Wooden Signboard (updates dynamically!)
       ctx.fillStyle = '#FFFDF5';
       rrect(ctx, x + 28, y + 78, w - 56, 26, 8);
       ctx.fill();
@@ -1015,7 +1333,6 @@
       const lw = ctx.measureText(label).width;
       ctx.fillText(label, x + w / 2 - lw / 2, y + 96);
 
-      // Pastel Bunting Flags (unlocked Day 2+!)
       if (state.hasBunting || state.shopLevel >= 2) {
         const flags = ['#F9B4B8', '#FFE382', '#8AC4E8', '#9CE0A8', '#D5B3F5'];
         for (let i = 0; i < 9; i++) {
@@ -1032,20 +1349,16 @@
         }
       }
 
-      // Coral & Cream Striped Awning (Image 2 signature!)
       drawStripedAwning(ctx, x - 6, y + 108, w + 12, 28, 10, '#E7856E', '#FFF9EE');
 
-      // Cozy Ground Floor Café Windows & Arched Double Wood Doors
       ctx.fillStyle = '#FFF7E8';
       ctx.fillRect(x + 10, y + 136, w - 20, 62);
       ctx.strokeRect(x + 10, y + 136, w - 20, 62);
 
-      // Side windows with glowing cream curtains
       [x + 18, x + w - 76].forEach((wx) => {
         ctx.fillStyle = '#FFEAA8';
         ctx.fillRect(wx, y + 144, 58, 44);
         ctx.strokeRect(wx, y + 144, 58, 44);
-        // Cute scalloped curtains
         ctx.fillStyle = '#FFFDF7';
         ctx.beginPath();
         ctx.moveTo(wx, y + 144);
@@ -1056,7 +1369,6 @@
         ctx.stroke();
       });
 
-      // Arched Double Wood Doors (Image 2!)
       const dx = x + w / 2 - 28;
       ctx.fillStyle = '#DF9E7B';
       ctx.beginPath();
@@ -1066,7 +1378,6 @@
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-      // Door split + window panes
       ctx.beginPath();
       ctx.moveTo(dx + 28, y + 130);
       ctx.lineTo(dx + 28, y + 198);
@@ -1077,7 +1388,6 @@
       ctx.fillRect(dx + 34, y + 158, 15, 20);
       ctx.strokeRect(dx + 34, y + 158, 15, 20);
 
-      // Cozy Sidewalk Patio Tables (unlocked Day 3+!)
       if (state.hasPatio) {
         [x - 42, x + w + 8].forEach((tx) => {
           ctx.fillStyle = '#C98A63';
@@ -1086,7 +1396,6 @@
           ctx.stroke();
           ctx.fillRect(tx + 15, y + 183, 6, 17);
           ctx.strokeRect(tx + 15, y + 183, 6, 17);
-          // Mini coffee mug on table!
           ctx.fillStyle = '#FFFDF7';
           ctx.fillRect(tx + 12, y + 167, 10, 9);
           ctx.strokeRect(tx + 12, y + 167, 10, 9);
@@ -1098,7 +1407,6 @@
       ctx.strokeStyle = INK;
       ctx.lineWidth = 2.4;
 
-      // Trunk
       ctx.fillStyle = '#C58E72';
       ctx.beginPath();
       ctx.moveTo(x - 10, y + 96);
@@ -1109,7 +1417,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Fluffy Storybook Foliage (Image 2 rounded trees OR Image 1 cherry blossoms!)
       const mainCol = blossomColor || '#8BD099';
       const shadeCol = blossomColor ? '#E89EB6' : '#6EB782';
 
@@ -1127,7 +1434,6 @@
       ctx.arc(x, y - 4, 26, 0, Math.PI * 2);
       ctx.fill();
 
-      // Cozy hand-drawn outer puff outline
       ctx.beginPath();
       ctx.arc(x, y + 8, 36, 0, Math.PI * 2);
       ctx.stroke();
@@ -1137,7 +1443,6 @@
       ctx.strokeStyle = INK;
       ctx.lineWidth = 2.4;
 
-      // Warm cream-peach sidewalk (Image 2!)
       ctx.fillStyle = '#F5E4CF';
       ctx.fillRect(0, 334, W, 44);
       ctx.beginPath();
@@ -1147,15 +1452,12 @@
       ctx.lineTo(W, 378);
       ctx.stroke();
 
-      // Curb shadow
       ctx.fillStyle = '#DFC8B0';
       ctx.fillRect(0, 378, W, 8);
 
-      // Soft pastel lavender-mauve street + crosswalk stripes!
       ctx.fillStyle = '#A698B3';
       ctx.fillRect(0, 386, W, 54);
       ctx.fillStyle = '#F5ECE2';
-      // Crosswalk bars
       for (let i = 0; i < 6; i++) {
         ctx.beginPath();
         ctx.moveTo(45 + i * 140, 412);
@@ -1167,21 +1469,16 @@
       }
     }
 
-    // =========================================================
-    // ADORABLE KAWAII ANIMAL CHARACTERS (FROM IMAGE 1!)
-    // =========================================================
     function drawKawaiiAnimal(ctx, x, y, species, bob, isManager = false, hasCup = false) {
       const py = y + Math.sin(bob) * 2.4;
       ctx.strokeStyle = INK;
       ctx.lineWidth = 2.2;
 
-      // Soft oval shadow
       ctx.fillStyle = 'rgba(92, 61, 52, 0.18)';
       ctx.beginPath();
       ctx.ellipse(x, y + 17, 15, 5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Species color palette
       const palettes = {
         bear:  { body: '#F7BA97', inner: '#FBC4CE', belly: '#FFEBD9' },
         bunny: { body: '#FFFDF8', inner: '#FBC4CE', belly: '#FFFDF8' },
@@ -1192,7 +1489,6 @@
       };
       const pal = palettes[species] || palettes.bear;
 
-      // Fox fluffy tail!
       if (species === 'fox') {
         ctx.fillStyle = '#F39359';
         ctx.beginPath();
@@ -1205,26 +1501,22 @@
         ctx.fill();
       }
 
-      // Chubby little body
       ctx.fillStyle = pal.body;
       ctx.beginPath();
       ctx.ellipse(x, py + 5, 13, 12, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      // Manager wears a cute sage café apron!
       if (isManager) {
         ctx.fillStyle = '#66AD7E';
         rrect(ctx, x - 9, py - 1, 18, 15, 5);
         ctx.fill();
         ctx.stroke();
-        // Tiny cream pocket & heart
         ctx.fillStyle = '#FFFDF5';
         ctx.fillRect(x - 5, py + 5, 10, 6);
         ctx.strokeRect(x - 5, py + 5, 10, 6);
       }
 
-      // Ears (species-specific!)
       if (species === 'bear') {
         [-10, 10].forEach((ex) => {
           ctx.fillStyle = pal.body;
@@ -1276,14 +1568,12 @@
         ctx.stroke();
       }
 
-      // Chubby Round Kawaii Head
       ctx.fillStyle = pal.body;
       ctx.beginPath();
       ctx.ellipse(x, py - 12, 15, 12.5, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      // White fox cheeks
       if (species === 'fox') {
         ctx.fillStyle = '#FFF9F0';
         ctx.beginPath();
@@ -1291,7 +1581,6 @@
         ctx.fill();
       }
 
-      // Cute Tiny Shiny Eyes
       ctx.fillStyle = INK;
       const eyeY = species === 'frog' ? py - 22 : py - 13;
       ctx.beginPath();
@@ -1299,14 +1588,12 @@
       ctx.arc(x + 6, eyeY, 2.1, 0, Math.PI * 2);
       ctx.fill();
 
-      // Signature Rosy Kawaii Blush Cheeks (Image 1!)
       ctx.fillStyle = 'rgba(248, 134, 156, 0.72)';
       ctx.beginPath();
       ctx.ellipse(x - 9.5, py - 9.5, 3.6, 2.1, 0, 0, Math.PI * 2);
       ctx.ellipse(x + 9.5, py - 9.5, 3.6, 2.1, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Tiny Mouth / Beak
       if (species === 'chick') {
         ctx.fillStyle = '#F7923A';
         ctx.beginPath();
@@ -1323,7 +1610,6 @@
         ctx.stroke();
       }
 
-      // Cute Little Manager Beret / Chef Hat!
       if (isManager) {
         ctx.fillStyle = '#FFE382';
         ctx.beginPath();
@@ -1336,7 +1622,6 @@
         ctx.stroke();
       }
 
-      // Holding a cute little steaming SnoozeBrew cup!
       if (hasCup) {
         ctx.fillStyle = '#FFFDF7';
         rrect(ctx, x + 11, py - 2, 9, 11, 2);
@@ -1363,7 +1648,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Cute face
       ctx.fillStyle = INK;
       ctx.beginPath();
       ctx.arc(cx - 5, cy - 4, 2, 0, Math.PI * 2);
@@ -1381,47 +1665,44 @@
     }
 
     function drawManagerTaskBubble(ctx) {
-      if (state.mode !== 'play' || state.resultData || state.taskIndex >= TASKS.length) return;
-      const task = TASKS[state.taskIndex];
+      if (state.mode !== 'play' || state.resultData || state.taskIndex >= state.runTasks.length) return;
+      const task = state.runTasks[state.taskIndex];
       const mx = scene.manager.x;
       const my = scene.manager.y;
       const bob = Math.sin(scene.tick * 0.09) * 4;
 
       const label = state.taskOpen
         ? `${task.icon} Choosing strategy below...`
-        : `❗ ${task.shortBubble} (Click!)`;
+        : `❗ ${task.shortBubble} (Tap!)`;
 
-      ctx.font = 'bold 13px ui-rounded, system-ui, sans-serif';
-      const tw = ctx.measureText(label).width + 28;
+      ctx.font = 'bold 14px ui-rounded, system-ui, sans-serif';
+      const tw = ctx.measureText(label).width + 30;
       const bx = clamp(mx - tw / 2, 16, W - tw - 16);
-      const by = my - 92 + bob;
+      const by = my - 94 + bob;
 
-      // Soft warm shadow
       ctx.fillStyle = 'rgba(92, 61, 52, 0.16)';
-      rrect(ctx, bx + 2, by + 4, tw, 36, 16);
+      rrect(ctx, bx + 2, by + 4, tw, 38, 17);
       ctx.fill();
 
-      // Pill speech bubble
       ctx.fillStyle = state.taskOpen ? '#FFFDF7' : '#FFE382';
       ctx.strokeStyle = INK;
       ctx.lineWidth = 2.5;
-      rrect(ctx, bx, by, tw, 36, 16);
+      rrect(ctx, bx, by, tw, 38, 17);
       ctx.fill();
       ctx.stroke();
 
-      // Little pointer triangle down to Bear Manager
       ctx.beginPath();
-      ctx.moveTo(mx - 7, by + 35);
-      ctx.lineTo(mx, by + 45);
-      ctx.lineTo(mx + 7, by + 35);
+      ctx.moveTo(mx - 7, by + 37);
+      ctx.lineTo(mx, by + 47);
+      ctx.lineTo(mx + 7, by + 37);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = INK;
-      ctx.fillText(label, bx + 14, by + 23);
+      ctx.fillText(label, bx + 15, by + 24);
 
-      scene.bubbleRect = { x: bx - 8, y: by - 8, w: tw + 16, h: 58 };
+      scene.bubbleRect = { x: bx - 10, y: by - 10, w: tw + 20, h: 62 };
     }
 
     function drawStreetScene(ctx, isTitle = false) {
@@ -1430,7 +1711,6 @@
 
       drawSkyAndCity(ctx);
 
-      // Whimsical Hot-Air Latte Balloon (Day 6 optional stunt!)
       if (state.hasBalloon && !isTitle) {
         const bx = scene.balloonX;
         const by = 64 + Math.sin(scene.tick * 0.05) * 6;
@@ -1450,25 +1730,16 @@
         ctx.fillText('SNOOZEBREW!', bx + 8, by + 4);
       }
 
-      // Blooming Cherry Blossom Tree peeking on far left (Image 1!)
       drawPastelTree(ctx, 24, 240, '#F7B7C9');
-
-      // Street Buildings: Bunny Bistro (left), Bear Books (right), SnoozeBrew (center!)
       drawLeftShopBunnyBistro(ctx);
       drawRightShopBearBooks(ctx);
       drawCenterSnoozeBrewCafe(ctx);
-
-      // Lush Pastel Sage Trees flanking SnoozeBrew (Image 2!)
       drawPastelTree(ctx, 282, 242);
       drawPastelTree(ctx, 578, 242);
-
-      // Sidewalk & Crosswalk Street
       drawSidewalkAndStreet(ctx);
 
-      // Grumpy/Sunny Critic Cloud (Day 5+)
       if (!isTitle) drawCriticCloud(ctx);
 
-      // Cute Animal Townspeople strolling along the sidewalk!
       const crowdList = isTitle
         ? [
             { species: 'bunny', x: 165, y: 350, bob: scene.tick * 0.08, hasCup: true },
@@ -1483,12 +1754,10 @@
         drawKawaiiAnimal(ctx, a.x, a.y, a.species, a.bob, false, a.hasCup);
       }
 
-      // BEAR MANAGER (front and center!)
       const m = isTitle ? { x: 430, y: 348, walk: scene.tick * 0.06 } : scene.manager;
       drawKawaiiAnimal(ctx, m.x, m.y, 'bear', m.walk, true, true);
 
       if (!isTitle) {
-        // Cute Manager Name Tag
         ctx.font = 'bold 11px ui-rounded, system-ui, sans-serif';
         ctx.fillStyle = '#FFFDF5';
         ctx.strokeStyle = INK;
@@ -1499,29 +1768,26 @@
         ctx.fillStyle = INK;
         ctx.fillText('BEAR MGR', m.x - 28, m.y + 31);
 
-        // Animal Neighbor Speech Bubbles
         for (const a of scene.animals) {
           if (a.quote && a.quoteTimer > 0) {
-            ctx.font = 'bold 11px ui-rounded, system-ui, sans-serif';
-            const tw = ctx.measureText(a.quote).width + 16;
+            ctx.font = 'bold 12px ui-rounded, system-ui, sans-serif';
+            const tw = ctx.measureText(a.quote).width + 18;
             const qx = clamp(a.x - tw / 2, 10, W - tw - 10);
-            const qy = a.y - 54;
+            const qy = a.y - 56;
             ctx.fillStyle = '#FFFDF7';
             ctx.strokeStyle = INK;
             ctx.lineWidth = 1.8;
-            rrect(ctx, qx, qy, tw, 22, 10);
+            rrect(ctx, qx, qy, tw, 24, 11);
             ctx.fill();
             ctx.stroke();
             ctx.fillStyle = INK;
-            ctx.fillText(a.quote, qx + 8, qy + 15);
+            ctx.fillText(a.quote, qx + 9, qy + 16);
           }
         }
 
-        // FLOATING TASK BUBBLE OVER BEAR MANAGER'S HEAD!
         drawManagerTaskBubble(ctx);
       }
 
-      // Drifting Cherry Blossom Petals (on title or Day 3+ celebration!)
       if (isTitle || state.hasPetals || state.shopLevel >= 3) {
         ctx.fillStyle = 'rgba(249, 172, 194, 0.85)';
         for (const pt of scene.petals) {
@@ -1535,7 +1801,6 @@
         }
       }
 
-      // Sparkles & Floating Stat Popups
       for (const sp of scene.particles) {
         ctx.fillStyle = sp.color;
         ctx.beginPath();
@@ -1554,7 +1819,6 @@
     function tickScene() {
       scene.tick++;
 
-      // Clouds & petals drift
       for (const c of scene.clouds) {
         c.x += c.spd;
         if (c.x > W + 70) c.x = -80;
@@ -1620,24 +1884,38 @@
       scene.raf = requestAnimationFrame(tickScene);
     }
 
-    function onCanvasClick(e) {
-      if (state.mode !== 'play') return;
-      const canvas = document.getElementById('stageCanvas');
+    // Accurate pointer coordinate conversion across any responsive canvas scale (desktop + 375px mobile)
+    function mapPointerToCanvas(canvas, clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * W;
-      const y = ((e.clientY - rect.top) / rect.height) * H;
+      const scaleX = W / rect.width;
+      const scaleY = H / rect.height;
+      return {
+        x: (clientX - rect.left) * scaleX,
+        y: (clientY - rect.top) * scaleY,
+        isCompact: rect.width < 520
+      };
+    }
 
+    function onCanvasPointerUp(e) {
+      if (state.mode !== 'play') return;
+      markUserInteraction();
+      const canvas = document.getElementById('stageCanvas');
+      if (!canvas) return;
+      const { x, y, isCompact } = mapPointerToCanvas(canvas, e.clientX, e.clientY);
+
+      const pad = isCompact ? 18 : 6;
       const b = scene.bubbleRect;
-      const hitBubble = b && x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
-      const hitManager = Math.hypot(x - scene.manager.x, y - (scene.manager.y - 10)) < 46;
+      const hitBubble = b && x >= b.x - pad && x <= b.x + b.w + pad && y >= b.y - pad && y <= b.y + b.h + pad;
+      const hitManager = Math.hypot(x - scene.manager.x, y - (scene.manager.y - 10)) < (isCompact ? 56 : 46);
 
       if ((hitBubble || hitManager) && !state.resultData) {
         openTaskBubble();
         return;
       }
 
+      const animalRadius = isCompact ? 38 : 28;
       for (const a of scene.animals) {
-        if (Math.hypot(x - a.x, y - (a.y - 8)) < 28) {
+        if (Math.hypot(x - a.x, y - (a.y - 8)) < animalRadius) {
           const lines = state.customers > 400
             ? ['"Best cozy latte on the street! ☕"', '"Bear Manager is the sweetest!"', '"Love hanging out here 🌸"']
             : ['"Ooh, SnoozeBrew smells yummy!"', '"Look at the giant rooftop cup!"', '"Hi Bear Manager! 🐾"'];
@@ -1651,7 +1929,12 @@
 
     window.addEventListener('keydown', (e) => {
       scene.keys[e.code] = true;
-      if ((e.code === 'Space' || e.code === 'Enter') && state.mode === 'play' && !state.taskOpen && !state.resultData) {
+      if (e.code === 'Escape' && state.showMenuOverlay) {
+        toggleMenu();
+        return;
+      }
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if ((e.code === 'Space' || e.code === 'Enter') && activeTag !== 'BUTTON' && state.mode === 'play' && !state.taskOpen && !state.resultData) {
         e.preventDefault();
         openTaskBubble();
       }
@@ -1661,20 +1944,55 @@
     });
 
     // =========================================================
-    // COZY KAWAII UI RENDERER
+    // ARCHETYPES & COZY KAWAII UI RENDERER
     // =========================================================
     function renderHearts(n) {
-      return Array.from({ length: 5 }, (_, i) => `<span class="${i < n ? '' : 'opacity-25'}">❤️</span>`).join('');
+      return Array.from({ length: 5 }, (_, i) => `<span aria-hidden="true" class="${i < n ? '' : 'opacity-25'}">❤️</span>`).join('');
     }
     function renderStars(n) {
-      return Array.from({ length: 5 }, (_, i) => `<span class="${i < n ? '' : 'opacity-25'}">⭐</span>`).join('');
+      return Array.from({ length: 5 }, (_, i) => `<span aria-hidden="true" class="${i < n ? '' : 'opacity-25'}">⭐</span>`).join('');
     }
 
-    function getArchetype() {
-      if (state.hasBalloon) return { icon: '🎈', title: 'Whimsical Balloon Showstopper', desc: 'Your giant pastel SnoozeBrew balloon became town folklore! Unforgettable cozy charm.' };
-      if (state.customers >= 1000 && state.hearts >= 4) return { icon: '🧸', title: 'Grand Bear Master of SnoozeBrew', desc: 'Over 1,000 happy animal neighbors, a full coin jar, and pure neighborhood love! You nailed the full marketing playbook.' };
-      if (state.customers >= 1000) return { icon: '🌸', title: 'Viral Cozy Café Legend', desc: 'You smashed the 1,000-customer launch goal and packed the whole pastel sidewalk!' };
-      return { icon: '☕', title: 'Rising SnoozeBrew Strategist', desc: 'Sweet first week! You saw how audience, hooks, pricing, and trust grow a real café.' };
+    // Step 1 & 2: Grand Bear Master checked FIRST; Café Struggled ending added; Balloon is a bonus badge!
+    function getArchetype(s = state) {
+      if (s.customers >= 1000 && s.hearts >= 4) {
+        return {
+          tier: 'master',
+          icon: '🧸',
+          badgeText: '🎉 GOAL SMASHED: 1,000+ ANIMAL FANS!',
+          title: 'Grand Bear Master of SnoozeBrew',
+          desc: 'Over 1,000 happy animal neighbors, a thriving coin jar, and pure neighborhood love! You mastered the full cozy marketing playbook.',
+          ctaText: 'PLAY AGAIN (NEW TASKS) →'
+        };
+      }
+      if (s.customers < 600 || s.hearts <= 2) {
+        return {
+          tier: 'struggled',
+          icon: '🌱',
+          badgeText: '🌧️ A BUMPY OPENING WEEK',
+          title: 'Sleepy Start — Keep Brewing!',
+          desc: 'Every beloved café has a rocky first week! Peek at your Marketing Notebook below, try sharper focus and trust-building moves, and give Bear Manager another cozy shot — you\'ve got this!',
+          ctaText: 'TRY AGAIN & BEAT YOUR SCORE →'
+        };
+      }
+      if (s.customers >= 1000) {
+        return {
+          tier: 'viral',
+          icon: '🌸',
+          badgeText: '🎉 1,000+ ANIMAL FANS REACHED!',
+          title: 'Viral Cozy Café Legend',
+          desc: 'You packed the whole pastel sidewalk past 1,000 fans! Build one more heart of Trust next run to unlock Grand Bear Master!',
+          ctaText: 'PLAY AGAIN →'
+        };
+      }
+      return {
+        tier: 'rising',
+        icon: '☕',
+        badgeText: '☕ LAUNCH WEEK COMPLETE!',
+        title: 'Rising SnoozeBrew Strategist',
+        desc: 'Sweet first week! You balanced solid moves and saw how audience, hooks, pricing, and trust grow a real café — ready to aim for 1,000 fans?',
+        ctaText: 'PLAY AGAIN →'
+      };
     }
 
     function renderUI() {
@@ -1683,31 +2001,29 @@
       if (state.mode === 'title') {
         app.innerHTML = `
           <div class="space-y-4">
-            <!-- Brand Header inspired by Lily & Stars Studio -->
             <div class="flex flex-col items-center text-center pt-1">
-              <div class="w-16 h-16 rounded-full bg-[#D4F7F0] border-2 border-[#5C3D34] flex items-center justify-center text-3xl shadow-sm mb-1.5">
+              <div class="w-16 h-16 rounded-full bg-[#D4F7F0] border-2 border-[#5C3D34] flex items-center justify-center text-3xl shadow-sm mb-1.5" aria-hidden="true">
                 🧸
               </div>
-              <h1 class="text-xl sm:text-2xl font-extrabold tracking-wide text-[#D9913B]">SnoozeBrew Café</h1>
-              <p class="text-xs text-[#8C6A5E]">A Cozy Kawaii Marketing Adventure</p>
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-wide text-[#8F4F0C]">SnoozeBrew Café</h1>
+              <p class="text-xs sm:text-sm font-medium text-[#66493F]">A Cozy Kawaii Marketing Adventure</p>
             </div>
 
-            <!-- Interactive Storybook Street Banner + Welcome Overlay -->
             <div class="relative rounded-3xl overflow-hidden kawaii-card">
-              <canvas id="stageCanvas" width="${W}" height="${H}" class="w-full h-auto block"></canvas>
+              <canvas id="stageCanvas" width="${W}" height="${H}" class="w-full h-auto block aspect-[860/440] touch-manipulation select-none" aria-label="SnoozeBrew Street pastel illustration with Bear Manager and animal neighbors"></canvas>
 
-              <div class="absolute inset-0 flex flex-col items-center justify-center p-4 pointer-events-none">
-                <div class="bg-[#FFFDF6] border-[2.5px] border-[#5C3D34] rounded-3xl px-6 py-5 text-center shadow-xl max-w-md w-full pointer-events-auto" style="box-shadow: 0 8px 0 rgba(92,61,52,0.22);">
-                  <div class="text-xs font-extrabold tracking-widest text-[#D9913B] mb-1">☕ SNOOZEBREW STREET ☕</div>
-                  <h2 class="text-2xl sm:text-3xl font-black text-[#5C3D34] mb-4">WELCOME!</h2>
+              <div class="sm:absolute sm:inset-0 flex flex-col items-center justify-center p-3 sm:p-4 sm:pointer-events-none bg-[#FFFBF2] sm:bg-transparent border-t-2 sm:border-t-0 border-[#EBD8C3]">
+                <div class="bg-[#FFFDF6] border-[2.5px] border-[#5C3D34] rounded-3xl px-4 py-4 sm:px-6 sm:py-5 text-center shadow-xl max-w-md w-full pointer-events-auto" style="box-shadow: 0 8px 0 rgba(92,61,52,0.22);">
+                  <div class="text-xs font-extrabold tracking-widest text-[#8F4F0C] mb-1">☕ SNOOZEBREW STREET ☕</div>
+                  <h2 class="text-2xl sm:text-3xl font-black text-[#5C3D34] mb-3">WELCOME!</h2>
                   <div class="flex flex-wrap items-center justify-center gap-2.5 mb-4">
-                    <button onclick="toggleMenu()" class="kawaii-btn px-5 py-2 rounded-full bg-[#FFE382] text-[#5C3D34] font-extrabold text-xs sm:text-sm cursor-pointer">
+                    <button type="button" onclick="toggleMenu()" class="kawaii-btn min-h-[44px] px-5 py-2.5 rounded-full bg-[#FFE382] text-[#5C3D34] font-extrabold text-xs sm:text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-[#5C3D34] focus-visible:outline-offset-2">
                       HOW TO PLAY
                     </button>
-                    <button onclick="startPlay()" class="kawaii-btn px-7 py-2 rounded-full bg-[#8AC4E8] text-[#5C3D34] font-extrabold text-xs sm:text-sm cursor-pointer">
+                    <button type="button" onclick="startPlay()" class="kawaii-btn min-h-[44px] px-7 py-2.5 rounded-full bg-[#8AC4E8] text-[#5C3D34] font-extrabold text-xs sm:text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-[#5C3D34] focus-visible:outline-offset-2">
                       START CAFÉ →
                     </button>
-                    <button onclick="toggleSound()" class="kawaii-btn px-4 py-2 rounded-full bg-[#F9B4B8] text-[#5C3D34] font-extrabold text-xs sm:text-sm cursor-pointer">
+                    <button type="button" onclick="toggleSound()" aria-label="${soundOn ? 'Mute sound effects' : 'Enable sound effects'}" class="kawaii-btn min-h-[44px] px-4 py-2.5 rounded-full bg-[#F9B4B8] text-[#5C3D34] font-extrabold text-xs sm:text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-[#5C3D34] focus-visible:outline-offset-2">
                       ${soundOn ? '🔊 SFX' : '🔇 MUTE'}
                     </button>
                   </div>
@@ -1718,19 +2034,19 @@
               </div>
 
               ${state.showMenuOverlay ? `
-                <div class="absolute inset-0 flex items-center justify-center p-4 z-20" style="background: rgba(92, 61, 52, 0.5);">
+                <div class="fixed inset-0 flex items-center justify-center p-4 z-50" role="dialog" aria-modal="true" aria-labelledby="howToTitle" style="background: rgba(92, 61, 52, 0.55);">
                   <div class="animate-pop kawaii-card rounded-3xl p-5 max-w-md w-full">
                     <div class="flex items-center justify-between mb-3">
-                      <h3 class="font-black text-base text-[#5C3D34]">📖 How to Play SnoozeBrew</h3>
-                      <button onclick="toggleMenu()" class="text-xs px-2.5 py-1 rounded-full bg-[#FFF3DE] border border-[#5C3D34] font-bold cursor-pointer">✕</button>
+                      <h3 id="howToTitle" class="font-black text-base text-[#5C3D34]">📖 How to Play SnoozeBrew</h3>
+                      <button type="button" onclick="toggleMenu()" aria-label="Close instructions" class="min-w-[44px] min-h-[44px] rounded-full bg-[#FFF3DE] border-2 border-[#5C3D34] text-[#5C3D34] font-black cursor-pointer focus-visible:outline-2 focus-visible:outline-[#5C3D34]">✕</button>
                     </div>
-                    <ul class="space-y-2 text-xs sm:text-sm text-[#6E4F44] mb-4">
-                      <li>🧸 <strong>Tasks Over Bear Manager's Head:</strong> Click the bouncing yellow bubble above Bear Manager to open each day's marketing task.</li>
-                      <li>🐰 <strong>Meet the Street:</strong> Bunny, Frog, Fox, Kitty & Chick stroll past — click any of them to see what they're thinking!</li>
-                      <li>🎯 <strong>Goal:</strong> Grow from 0 to <strong>1,000 happy animal customers</strong> across 6 cozy launch days.</li>
-                      <li>❤️ <strong>Hearts = Trust</strong> · ⭐ <strong>Stars = Buzz</strong> · 🪙 <strong>Coins = Budget</strong></li>
+                    <ul class="space-y-2 text-xs sm:text-sm text-[#5C3D34] mb-4">
+                      <li>🧸 <strong>Tasks Over Bear Manager's Head:</strong> Tap the bouncing yellow bubble above Bear Manager to open each day's marketing task.</li>
+                      <li>🐰 <strong>Meet the Street:</strong> Bunny, Frog, Fox, Kitty &amp; Chick stroll past — tap any of them to see what they're thinking!</li>
+                      <li>⚖️ <strong>Real Trade-Offs:</strong> Compare Trust (❤️), Buzz (⭐), and Coins (🪙) — every run shuffles choices and mixes in fresh tasks!</li>
+                      <li>🎯 <strong>Goal:</strong> Reach <strong>1,000 happy animal fans</strong> with <strong>4+ Trust hearts</strong> to become Grand Bear Master!</li>
                     </ul>
-                    <button onclick="startPlay()" class="kawaii-btn w-full py-2.5 rounded-full bg-[#8AC4E8] text-[#5C3D34] font-black text-sm cursor-pointer">
+                    <button type="button" onclick="startPlay()" class="kawaii-btn min-h-[44px] w-full py-2.5 rounded-full bg-[#8AC4E8] text-[#5C3D34] font-black text-sm cursor-pointer">
                       OPEN SNOOZEBREW →
                     </button>
                   </div>
@@ -1740,136 +2056,137 @@
           </div>
         `;
       } else if (state.mode === 'play') {
-        const currentTask = TASKS[state.taskIndex];
+        const currentTask = state.runTasks[state.taskIndex];
         const goalPct = Math.min(100, Math.round((state.customers / 1000) * 100));
 
         let bottomPanel = '';
 
         if (state.resultData) {
           const r = state.resultData;
-          const isLast = state.taskIndex + 1 >= TASKS.length;
+          const isLast = state.taskIndex + 1 >= state.runTasks.length;
           const pillBg = r.choice.grade === 'good'
-            ? 'bg-[#DDF5E3] text-[#2B6E43] border-[#6BB384]'
+            ? 'bg-[#DDF5E3] text-[#1E633A] border-[#4F9D69]'
             : r.choice.grade === 'bad'
-            ? 'bg-[#FDE2E6] text-[#A83248] border-[#E88A9A]'
-            : 'bg-[#FFF3CC] text-[#8F6014] border-[#E5B84B]';
+            ? 'bg-[#FDE2E6] text-[#9C2F4D] border-[#D96B82]'
+            : 'bg-[#FFF3CC] text-[#7A4B08] border-[#D4A035]';
 
           bottomPanel = `
-            <div class="animate-pop kawaii-card rounded-3xl p-4 sm:p-5">
+            <section class="animate-pop kawaii-card rounded-3xl p-4 sm:p-5" aria-live="polite">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <span class="text-xs font-extrabold px-3 py-1 rounded-full border-2 ${pillBg}">
                   ${r.choice.grade === 'good' ? '🌸 SWEET SUCCESS!' : r.choice.grade === 'bad' ? '🌧️ COZY LESSON!' : '☕ MIXED RESULTS'}
                 </span>
-                <div class="flex items-center gap-3 text-xs font-extrabold">
-                  <span class="text-[#2E7D4F]">+${r.earnedCust} Animal Fans</span>
-                  <span class="${r.coinDelta >= 0 ? 'text-[#C97A16]' : 'text-[#C5304C]'}">${r.coinDelta >= 0 ? '+' : ''}${r.coinDelta} 🪙</span>
+                <div class="flex items-center gap-3 text-xs sm:text-sm font-extrabold">
+                  <span class="text-[#1E633A]">+${r.earnedCust} Animal Fans</span>
+                  <span class="${r.coinDelta >= 0 ? 'text-[#8F4F0C]' : 'text-[#9C2F4D]'}">${r.coinDelta >= 0 ? '+' : ''}${r.coinDelta} 🪙</span>
                 </div>
               </div>
 
-              <h3 class="text-base sm:text-lg font-extrabold text-[#5C3D34] mb-1">${r.choice.reactionTitle}</h3>
-              <p class="text-xs sm:text-sm text-[#7D5E52] mb-3">${r.choice.reactionText}</p>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#5C3D34] mb-1">${r.choice.reactionTitle}</h2>
+              <p class="text-xs sm:text-sm text-[#66493F] mb-3 leading-relaxed">${r.choice.reactionText}</p>
 
-              <!-- Cozy Marketing Secret Card -->
               <div class="rounded-2xl border-2 border-[#E6B8C3] bg-[#FFF4F6] p-3.5 mb-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                  <span class="text-xs font-black text-[#B84C69]">✨ MARKETING SECRET UNLOCKED</span>
-                  <span class="text-xs text-[#8C6A5E]">Pro term: <strong class="text-[#5C3D34]">${r.task.proTerm}</strong></span>
+                  <span class="text-xs font-black text-[#9C2F4D]">✨ MARKETING SECRET UNLOCKED</span>
+                  <span class="text-xs text-[#66493F]">Pro term: <strong class="text-[#5C3D34]">${r.task.proTerm}</strong></span>
                 </div>
                 <p class="text-xs sm:text-sm text-[#5C3D34] leading-relaxed">${r.choice.secret}</p>
               </div>
 
-              <button onclick="nextTask()" class="kawaii-btn w-full py-2.5 px-5 rounded-full bg-[#8AC4E8] text-[#5C3D34] font-black text-sm cursor-pointer">
+              <button type="button" onclick="nextTask()" class="kawaii-btn min-h-[44px] w-full py-3 px-5 rounded-full bg-[#8AC4E8] text-[#5C3D34] font-black text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-[#5C3D34] focus-visible:outline-offset-2">
                 ${isLast ? '🏆 SEE FINAL SNOOZEBREW REPORT!' : `NEXT TASK OVER BEAR MANAGER'S HEAD (DAY ${r.task.day + 1}/6) →`}
               </button>
-            </div>
+            </section>
           `;
         } else if (state.taskOpen && currentTask) {
           bottomPanel = `
-            <div class="animate-pop kawaii-card rounded-3xl p-4 sm:p-5">
+            <section class="animate-pop kawaii-card rounded-3xl p-4 sm:p-5" aria-label="Daily Marketing Task">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <span class="text-xs font-black px-3 py-1 rounded-full bg-[#FFE382] border-2 border-[#5C3D34] text-[#5C3D34]">
                   ${currentTask.icon} DAY ${currentTask.day} OF 6 · ${currentTask.pillar.toUpperCase()}
                 </span>
-                <span class="text-xs font-bold text-[#8C6A5E]">Coin Jar: <strong class="text-[#C97A16]">${state.coins} 🪙</strong></span>
+                <span class="text-xs sm:text-sm font-bold text-[#66493F]">Coin Jar: <strong class="text-[#8F4F0C]">${state.coins} 🪙</strong></span>
               </div>
 
-              <p class="text-sm text-[#5C3D34] mb-4 leading-relaxed font-medium">${currentTask.prompt}</p>
+              <p class="text-sm sm:text-base text-[#5C3D34] mb-4 leading-relaxed font-semibold">${currentTask.prompt}</p>
 
               <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                 ${currentTask.choices.map(c => {
                   const canAfford = state.coins >= c.cost || c.cost === 0;
                   return `
                     <button
+                      type="button"
                       onclick="chooseAnswer('${c.id}')"
                       ${!canAfford ? 'disabled' : ''}
-                      class="kawaii-btn text-left p-3.5 rounded-2xl bg-[#FFFDF7] hover:bg-[#FFF7E2] flex flex-col justify-between cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                      class="kawaii-btn min-h-[44px] text-left p-4 rounded-2xl bg-[#FFFDF7] hover:bg-[#FFF7E2] flex flex-col justify-between cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-[#5C3D34] focus-visible:outline-offset-2"
                     >
                       <div>
                         <div class="flex items-center justify-between gap-2 mb-2">
-                          <span class="w-7 h-7 rounded-full bg-[#F9B4B8] border-2 border-[#5C3D34] text-[#5C3D34] font-black text-xs flex items-center justify-center">${c.tag}</span>
-                          <span class="text-xs font-extrabold px-2 py-0.5 rounded-full ${c.cost === 0 ? 'bg-[#DDF5E3] text-[#2B6E43]' : !canAfford ? 'bg-[#FDE2E6] text-[#A83248]' : 'bg-[#FFF3CC] text-[#8F6014]'}">
+                          <span class="w-7 h-7 rounded-full bg-[#F9B4B8] border-2 border-[#5C3D34] text-[#5C3D34] font-black text-xs flex items-center justify-center shrink-0">${c.tag}</span>
+                          <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${c.cost === 0 ? 'bg-[#DDF5E3] text-[#1E633A]' : !canAfford ? 'bg-[#FDE2E6] text-[#9C2F4D]' : 'bg-[#FFF3CC] text-[#7A4B08]'}">
                             ${c.cost === 0 ? 'FREE' : `${c.cost} 🪙`}
                           </span>
                         </div>
-                        <div class="font-extrabold text-xs sm:text-sm text-[#5C3D34] mb-1.5 leading-snug">${c.label}</div>
-                        <p class="text-xs text-[#7D5E52] leading-snug">${c.desc}</p>
+                        <div class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#F3E9DF] text-[#5C3D34] mb-2">
+                          ${c.hint}
+                        </div>
+                        <div class="font-extrabold text-sm text-[#5C3D34] mb-1.5 leading-snug">${c.label}</div>
+                        <p class="text-xs sm:text-sm text-[#66493F] leading-snug">${c.desc}</p>
                       </div>
-                      <div class="mt-3 text-xs font-black text-[#4B89B5]">Pick Option ${c.tag} →</div>
+                      <div class="mt-3 text-xs sm:text-sm font-black text-[#1F537A]">Pick Option ${c.tag} →</div>
                     </button>
                   `;
                 }).join('')}
               </div>
-            </div>
+            </section>
           `;
         } else if (currentTask) {
           bottomPanel = `
-            <div class="animate-pop kawaii-card rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <section class="animate-pop kawaii-card rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-[#FFE382] border-2 border-[#5C3D34] flex items-center justify-center text-2xl animate-bob">${currentTask.icon}</div>
+                <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#FFE382] border-2 border-[#5C3D34] flex items-center justify-center text-2xl animate-bob" aria-hidden="true">${currentTask.icon}</div>
                 <div>
-                  <div class="text-xs font-black text-[#C97A16]">❗ NEW TASK OVER BEAR MANAGER'S HEAD (DAY ${currentTask.day}/6)</div>
+                  <div class="text-xs font-black text-[#8F4F0C]">❗ NEW TASK OVER BEAR MANAGER'S HEAD (DAY ${currentTask.day}/6)</div>
                   <div class="text-sm sm:text-base font-extrabold text-[#5C3D34]">${currentTask.shortBubble}</div>
-                  <div class="text-xs text-[#8C6A5E]">Click the glowing bubble above Bear Manager (or tap the button) to choose!</div>
+                  <div class="text-xs text-[#66493F]">Tap the glowing bubble above Bear Manager (or the button) to decide!</div>
                 </div>
               </div>
-              <button onclick="openTaskBubble()" class="kawaii-btn px-6 py-2.5 rounded-full bg-[#FFE382] text-[#5C3D34] font-black text-xs sm:text-sm cursor-pointer">
+              <button type="button" onclick="openTaskBubble()" class="kawaii-btn min-h-[44px] w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#FFE382] text-[#5C3D34] font-black text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-[#5C3D34] focus-visible:outline-offset-2">
                 ANSWER TASK →
               </button>
-            </div>
+            </section>
           `;
         }
 
         app.innerHTML = `
           <div class="space-y-3">
-            <!-- Cozy Pastel HUD Bar -->
-            <div class="kawaii-card rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5">
-                <span class="text-xl">🧸</span>
+            <div class="kawaii-card rounded-2xl px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xl" aria-hidden="true">🧸</span>
                 <span class="font-black text-sm sm:text-base text-[#5C3D34]">SNOOZEBREW</span>
-                <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#F9B4B8]/50 border border-[#5C3D34]/30 font-extrabold text-[#5C3D34]">Day ${Math.min(state.taskIndex + 1, 6)} / 6</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#F9B4B8]/60 border border-[#5C3D34]/30 font-extrabold text-[#5C3D34]">Day ${Math.min(state.taskIndex + 1, 6)}/6</span>
               </div>
 
-              <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm font-bold">
-                <span title="Coins">🪙 <strong class="text-[#C97A16]">${state.coins.toLocaleString()}</strong></span>
-                <span title="Customers toward 1,000 goal">🐾 <strong class="${state.customers >= 1000 ? 'text-[#2E7D4F]' : 'text-[#5C3D34]'}">${state.customers.toLocaleString()}/1,000</strong></span>
-                <span title="Trust (Hearts)">${renderHearts(state.hearts)}</span>
-                <span title="Buzz (Stars)">${renderStars(state.stars)}</span>
+              <div class="flex flex-wrap items-center gap-2.5 sm:gap-4 text-xs sm:text-sm font-bold">
+                <span aria-label="Coins: ${state.coins}">🪙 <strong class="text-[#8F4F0C]">${state.coins.toLocaleString()}</strong></span>
+                <span aria-label="Customers: ${state.customers} of 1000">🐾 <strong class="${state.customers >= 1000 ? 'text-[#1E633A]' : 'text-[#5C3D34]'}">${state.customers.toLocaleString()}/1,000</strong></span>
+                <span aria-label="Trust: ${state.hearts} out of 5 hearts">${renderHearts(state.hearts)}</span>
+                <span aria-label="Buzz: ${state.stars} out of 5 stars">${renderStars(state.stars)}</span>
               </div>
 
               <div class="flex items-center gap-2">
-                <button onclick="toggleSound()" class="text-xs px-2.5 py-1 rounded-full bg-[#FFF3DE] border-2 border-[#5C3D34] font-bold cursor-pointer">${soundOn ? '🔊' : '🔇'}</button>
-                <button onclick="backToTitle()" class="text-xs px-3 py-1 rounded-full bg-[#FFF3DE] border-2 border-[#5C3D34] font-extrabold cursor-pointer">HOME</button>
+                <button type="button" onclick="toggleSound()" aria-label="${soundOn ? 'Mute sound' : 'Unmute sound'}" class="min-w-[44px] min-h-[44px] rounded-full bg-[#FFF3DE] border-2 border-[#5C3D34] text-[#5C3D34] font-bold cursor-pointer focus-visible:outline-2 focus-visible:outline-[#5C3D34]">${soundOn ? '🔊' : '🔇'}</button>
+                <button type="button" onclick="backToTitle()" class="min-h-[44px] px-3.5 rounded-full bg-[#FFF3DE] border-2 border-[#5C3D34] text-[#5C3D34] text-xs font-extrabold cursor-pointer focus-visible:outline-2 focus-visible:outline-[#5C3D34]">HOME</button>
               </div>
             </div>
 
-            <!-- Live Kawaii Street Canvas -->
             <div class="relative rounded-3xl overflow-hidden kawaii-card">
-              <canvas id="stageCanvas" width="${W}" height="${H}" class="w-full h-auto block cursor-pointer"></canvas>
-              <div class="absolute top-2.5 left-3 right-3 flex items-center justify-between pointer-events-none">
-                <div class="px-3 py-1 rounded-full bg-[#FFFDF6]/90 border-2 border-[#5C3D34] text-xs font-bold text-[#5C3D34]">
-                  Goal: <strong class="text-[#2E7D4F]">${goalPct}%</strong> · Click Bunny/Frog/Fox to chat · A/D to stroll
+              <canvas id="stageCanvas" width="${W}" height="${H}" class="w-full h-auto block aspect-[860/440] cursor-pointer touch-manipulation select-none" aria-label="SnoozeBrew interactive café street"></canvas>
+              <div class="absolute top-2 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
+                <div class="px-2.5 py-1 rounded-full bg-[#FFFDF6]/95 border-2 border-[#5C3D34] text-xs font-bold text-[#5C3D34]">
+                  Goal: <strong class="text-[#1E633A]">${goalPct}%</strong><span class="hidden sm:inline"> · Tap animals to chat · A/D to stroll</span>
                 </div>
-                <div class="px-3 py-1 rounded-full bg-[#FFE382]/95 border-2 border-[#5C3D34] text-xs font-extrabold text-[#5C3D34]">
+                <div class="px-2.5 py-1 rounded-full bg-[#FFE382] border-2 border-[#5C3D34] text-xs font-extrabold text-[#5C3D34]">
                   Café Lv.${state.shopLevel + 1}
                 </div>
               </div>
@@ -1880,67 +2197,80 @@
         `;
 
         const canvas = document.getElementById('stageCanvas');
-        canvas.addEventListener('click', onCanvasClick);
+        canvas.addEventListener('pointerup', onCanvasPointerUp);
       } else if (state.mode === 'summary') {
         const arch = getArchetype();
         const hitGoal = state.customers >= 1000;
+        const badgeStyle = arch.tier === 'master' || arch.tier === 'viral'
+          ? 'bg-[#DDF5E3] text-[#1E633A]'
+          : arch.tier === 'struggled'
+          ? 'bg-[#FDE2E6] text-[#9C2F4D]'
+          : 'bg-[#FFE382] text-[#5C3D34]';
+
         app.innerHTML = `
           <div class="space-y-4 max-w-3xl mx-auto py-2">
-            <div class="kawaii-card rounded-3xl p-6 text-center">
-              <div class="text-5xl mb-2">${arch.icon}</div>
-              <div class="inline-block px-3 py-1 rounded-full text-xs font-black border-2 border-[#5C3D34] mb-2 ${hitGoal ? 'bg-[#DDF5E3] text-[#2B6E43]' : 'bg-[#FFE382] text-[#5C3D34]'}">
-                ${hitGoal ? '🎉 GOAL SMASHED: 1,000+ ANIMAL FANS!' : '☕ LAUNCH WEEK COMPLETE!'}
+            <section class="kawaii-card rounded-3xl p-5 sm:p-6 text-center">
+              <div class="text-5xl mb-2" aria-hidden="true">${arch.icon}</div>
+              <div class="flex flex-wrap items-center justify-center gap-2 mb-2">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-black border-2 border-[#5C3D34] ${badgeStyle}">
+                  ${arch.badgeText}
+                </span>
+                ${state.hasBalloon ? `
+                  <span class="inline-block px-3 py-1 rounded-full text-xs font-black border-2 border-[#5C3D34] bg-[#F9B4B8] text-[#5C3D34]">
+                    🎈 Bonus Badge: Sky-Balloon Showstopper!
+                  </span>
+                ` : ''}
               </div>
               <h1 class="text-2xl sm:text-3xl font-black text-[#5C3D34] mb-2">${arch.title}</h1>
-              <p class="text-xs sm:text-sm text-[#7D5E52] max-w-lg mx-auto mb-5">${arch.desc}</p>
+              <p class="text-xs sm:text-sm text-[#66493F] max-w-lg mx-auto mb-5 leading-relaxed">${arch.desc}</p>
 
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 text-left">
                 <div class="rounded-2xl bg-[#FFF7E8] border-2 border-[#EBD8C3] p-3">
-                  <div class="text-xs text-[#8C6A5E] font-bold">Customers</div>
-                  <div class="text-xl font-black ${hitGoal ? 'text-[#2E7D4F]' : 'text-[#5C3D34]'}">${state.customers.toLocaleString()}</div>
+                  <div class="text-xs text-[#66493F] font-bold">Customers</div>
+                  <div class="text-xl font-black ${hitGoal ? 'text-[#1E633A]' : arch.tier === 'struggled' ? 'text-[#9C2F4D]' : 'text-[#5C3D34]'}">${state.customers.toLocaleString()}</div>
                 </div>
                 <div class="rounded-2xl bg-[#FFF7E8] border-2 border-[#EBD8C3] p-3">
-                  <div class="text-xs text-[#8C6A5E] font-bold">Coins Left</div>
-                  <div class="text-xl font-black text-[#C97A16]">${state.coins.toLocaleString()} 🪙</div>
+                  <div class="text-xs text-[#66493F] font-bold">Coins Left</div>
+                  <div class="text-xl font-black text-[#8F4F0C]">${state.coins.toLocaleString()} 🪙</div>
                 </div>
                 <div class="rounded-2xl bg-[#FFF7E8] border-2 border-[#EBD8C3] p-3">
-                  <div class="text-xs text-[#8C6A5E] font-bold">Trust</div>
+                  <div class="text-xs text-[#66493F] font-bold">Trust (${state.hearts}/5)</div>
                   <div class="text-base mt-1">${renderHearts(state.hearts)}</div>
                 </div>
                 <div class="rounded-2xl bg-[#FFF7E8] border-2 border-[#EBD8C3] p-3">
-                  <div class="text-xs text-[#8C6A5E] font-bold">Buzz</div>
+                  <div class="text-xs text-[#66493F] font-bold">Buzz (${state.stars}/5)</div>
                   <div class="text-base mt-1">${renderStars(state.stars)}</div>
                 </div>
               </div>
 
               <div class="flex flex-wrap justify-center gap-3">
-                <button onclick="startPlay()" class="kawaii-btn px-7 py-2.5 rounded-full bg-[#8AC4E8] text-[#5C3D34] font-black text-sm cursor-pointer">
-                  PLAY AGAIN →
+                <button type="button" onclick="startPlay()" class="kawaii-btn min-h-[44px] px-7 py-2.5 rounded-full bg-[#8AC4E8] text-[#5C3D34] font-black text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-[#5C3D34]">
+                  ${arch.ctaText}
                 </button>
-                <button onclick="backToTitle()" class="kawaii-btn px-6 py-2.5 rounded-full bg-[#FFE382] text-[#5C3D34] font-black text-sm cursor-pointer">
+                <button type="button" onclick="backToTitle()" class="kawaii-btn min-h-[44px] px-6 py-2.5 rounded-full bg-[#FFE382] text-[#5C3D34] font-black text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-[#5C3D34]">
                   WELCOME SCREEN
                 </button>
               </div>
-            </div>
+            </section>
 
-            <div class="kawaii-card rounded-3xl p-5">
+            <section class="kawaii-card rounded-3xl p-5">
               <h2 class="text-base sm:text-lg font-black text-[#5C3D34] mb-1">📖 Your SnoozeBrew Marketing Notebook</h2>
-              <p class="text-xs text-[#8C6A5E] mb-4">All 6 real-world marketing secrets you unlocked on SnoozeBrew Street:</p>
+              <p class="text-xs sm:text-sm text-[#66493F] mb-4">All 6 real-world marketing secrets you unlocked on SnoozeBrew Street:</p>
               <div class="space-y-2.5">
                 ${state.lessons.map(l => `
                   <div class="p-3 rounded-2xl bg-[#FFFBF2] border-2 border-[#EBD8C3] flex items-start gap-3">
-                    <div class="w-9 h-9 shrink-0 rounded-xl bg-[#FFE382] border-2 border-[#5C3D34] flex items-center justify-center text-lg">${l.icon}</div>
+                    <div class="w-9 h-9 shrink-0 rounded-xl bg-[#FFE382] border-2 border-[#5C3D34] flex items-center justify-center text-lg" aria-hidden="true">${l.icon}</div>
                     <div>
                       <div class="flex flex-wrap items-center gap-2 mb-0.5">
-                        <span class="text-xs font-black text-[#B84C69]">Day ${l.day}: ${l.pillar}</span>
-                        <span class="text-xs text-[#8C6A5E]">(${l.proTerm})</span>
+                        <span class="text-xs font-black text-[#9C2F4D]">Day ${l.day}: ${l.pillar}</span>
+                        <span class="text-xs text-[#66493F]">(${l.proTerm})</span>
                       </div>
                       <p class="text-xs sm:text-sm text-[#5C3D34] leading-relaxed">${l.secret}</p>
                     </div>
                   </div>
                 `).join('')}
               </div>
-            </div>
+            </section>
           </div>
         `;
       }

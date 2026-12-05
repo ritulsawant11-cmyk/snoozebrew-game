@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@source "../index.html";
+
+body {
+  font-family: "Quicksand", "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif;
+}
+
+.kawaii-card {
+  background: #FFFFFF;
+  border: 2.5px solid #5C3D34;
+  box-shadow: 0 5px 0 #E6D2BE;
+}
+
+.kawaii-btn {
+  border: 2.5px solid #5C3D34;
+  box-shadow: 0 4px 0 #5C3D34;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+}
+
+.kawaii-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #5C3D34;
+  filter: brightness(1.03);
+}
+
+.kawaii-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #5C3D34;
+}
+
+@keyframes gentleBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-bob {
+  animation: gentleBob 2.2s ease-in-out infinite;
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-pop {
+  animation: popIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
