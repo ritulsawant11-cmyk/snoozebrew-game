@@ -1697,13 +1697,10 @@
               <canvas id="stageCanvas" width="${W}" height="${H}" class="w-full h-auto block"></canvas>
 
               <div class="absolute inset-0 flex flex-col items-center justify-center p-4 pointer-events-none">
-                <div class="bg-[#FFFDF6]/92 backdrop-blur-xs border-[2.5px] border-[#5C3D34] rounded-3xl px-6 py-5 text-center shadow-lg max-w-md w-full pointer-events-auto">
+                <div class="bg-[#FFFDF6] border-[2.5px] border-[#5C3D34] rounded-3xl px-6 py-5 text-center shadow-xl max-w-md w-full pointer-events-auto" style="box-shadow: 0 8px 0 rgba(92,61,52,0.22);">
                   <div class="text-xs font-extrabold tracking-widest text-[#D9913B] mb-1">☕ SNOOZEBREW STREET ☕</div>
-                  <h2 class="text-2xl sm:text-3xl font-black text-[#5C3D34] mb-2">WELCOME!</h2>
-                  <p class="text-xs sm:text-sm text-[#7A5B50] mb-4 leading-relaxed">
-                    Help <strong>Bear Manager</strong> grow SnoozeBrew! Tasks pop over their head, you pick the marketing move, and watch Bunny, Frog, Fox & Kitty react!
-                  </p>
-                  <div class="flex flex-wrap items-center justify-center gap-2.5">
+                  <h2 class="text-2xl sm:text-3xl font-black text-[#5C3D34] mb-4">WELCOME!</h2>
+                  <div class="flex flex-wrap items-center justify-center gap-2.5 mb-4">
                     <button onclick="toggleMenu()" class="kawaii-btn px-5 py-2 rounded-full bg-[#FFE382] text-[#5C3D34] font-extrabold text-xs sm:text-sm cursor-pointer">
                       HOW TO PLAY
                     </button>
@@ -1714,11 +1711,14 @@
                       ${soundOn ? '🔊 SFX' : '🔇 MUTE'}
                     </button>
                   </div>
+                  <p class="text-xs sm:text-sm font-semibold text-[#5C3D34] bg-[#FFF5DB] border-2 border-[#E6CFAF] rounded-2xl px-4 py-2.5 leading-relaxed">
+                    🧸 Help <strong class="font-black">Bear Manager</strong> grow SnoozeBrew! Tasks pop over their head, you pick the marketing move, and watch Bunny, Frog, Fox &amp; Kitty react!
+                  </p>
                 </div>
               </div>
 
               ${state.showMenuOverlay ? `
-                <div class="absolute inset-0 bg-[#5C3D34]/45 flex items-center justify-center p-4 z-20">
+                <div class="absolute inset-0 flex items-center justify-center p-4 z-20" style="background: rgba(92, 61, 52, 0.5);">
                   <div class="animate-pop kawaii-card rounded-3xl p-5 max-w-md w-full">
                     <div class="flex items-center justify-between mb-3">
                       <h3 class="font-black text-base text-[#5C3D34]">📖 How to Play SnoozeBrew</h3>
